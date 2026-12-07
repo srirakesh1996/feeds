@@ -1,0 +1,10 @@
+GITHUB PAGES DEPLOYMENT
+
+1. Extract the ZIP and replace the publisher repository files with the contents of Runo_Insights_Publisher_GitHub.
+2. Include the hidden .github folder and .nojekyll file.
+3. Merge/push to main. Set Settings > Pages > Source to GitHub Actions.
+4. Check the deployment workflow and open the HTTPS Pages URL.
+
+The workflow installs pinned AVIF and DOCX libraries for same-origin hosting. For other static hosting, use HTTPS or localhost with internet access to CDN fallbacks.
+
+Copy Google Docs content, Ctrl+V inside the editor, resolve any missing image slots, preview, then download the HTML + AVIF images ZIP. The exported page must be deployed to the Runo website separately.
