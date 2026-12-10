@@ -1,0 +1,46 @@
+name: Deploy Runo Insights Publisher to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Install pinned browser dependencies
+        run: |
+          npm install --no-save --ignore-scripts --prefix "$RUNNER_TEMP/runo-deps" @jsquash/avif@2.1.1 mammoth@1.9.0 wasm-feature-detect@1.8.0
+          mkdir -p vendor
+          cp -R "$RUNNER_TEMP/runo-deps/node_modules/@jsquash/avif" vendor/avif
+          cp -R "$RUNNER_TEMP/runo-deps/node_modules/mammoth" vendor/mammoth
+          cp -R "$RUNNER_TEMP/runo-deps/node_modules/wasm-feature-detect" vendor/wasm-feature-detect
+      - name: Upload static site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

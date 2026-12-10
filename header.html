@@ -1,0 +1,1362 @@
+<!doctype html>
+<html lang="en">
+   <head>
+      <!-- SEO Meta Tags -->
+      <title>Runo Insight</title>
+      <!-- Updated Open Graph Tags -->
+      <!-- Updated Twitter Tags -->
+      <link rel="canonical" href="https://runo.ai/" />
+      <meta charset="utf-8" />
+      <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+      <!-- SEO Meta -->
+      <meta name="robots" content="index, follow" />
+      <!-- changed from no-index -->
+      <meta name="language" content="en" />
+      <!-- Open Graph / Facebook -->
+      <meta property="og:type" content="website" />
+      <!-- Twitter Card -->
+      <meta name="twitter:card" content="summary_large_image" />
+      <!-- Favicon -->
+      <link rel="icon" type="image/x-icon" href="/img/favicon.ico" sizes="16x16" />
+      <!-- Local Font -->
+      <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+      <style>
+         @font-face {
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 100 900;
+            font-display: swap;
+            src: url('/fonts/inter-latin.woff2') format('woff2');
+            unicode-range: U+0000-00FF;
+         }
+      </style>
+      <!-- CSS Preload + Load -->
+      <link rel="stylesheet" href="/css/bootstrap.min.css" />
+      <style>
+         /*!
+ * SlickNav Responsive Mobile Menu v1.0.10
+ * (c) 2016 Josh Cope
+ * licensed under MIT
+ */
+         .slicknav_btn,
+         .slicknav_nav .slicknav_item {
+            cursor: pointer;
+         }
+
+         .slicknav_menu,
+         .slicknav_menu * {
+            box-sizing: border-box;
+         }
+
+         .slicknav_btn {
+            position: relative;
+            display: block;
+
+            float: right;
+            padding: 0.438em 0.625em;
+            line-height: 1.125em;
+         }
+
+         .slicknav_btn .slicknav_icon-bar + .slicknav_icon-bar {
+            margin-top: 0.188em;
+         }
+
+         .slicknav_menu .slicknav_menutxt {
+            display: block;
+            line-height: 1.188em;
+            float: left;
+            color: #fff;
+            font-weight: 700;
+            text-shadow: 0 1px 3px #000;
+         }
+
+         .slicknav_menu .slicknav_icon {
+            float: left;
+            width: 1.125em;
+            height: 0.875em;
+            margin: 0.188em 0 0 0.438em;
+         }
+
+         .slicknav_menu .slicknav_icon:before {
+            background: 0 0;
+            width: 1.125em;
+            height: 0.875em;
+            display: block;
+            content: '';
+            position: absolute;
+         }
+
+         .slicknav_menu .slicknav_no-text {
+            margin: 0;
+         }
+
+         .slicknav_menu .slicknav_icon-bar {
+            display: block;
+            width: 1.125em;
+            height: 0.125em;
+            -webkit-border-radius: 1px;
+            -moz-border-radius: 1px;
+            border-radius: 1px;
+            -webkit-box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+            -moz-box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+         }
+
+         .slicknav_menu:after,
+         .slicknav_menu:before {
+            content: ' ';
+            display: table;
+         }
+
+         .slicknav_menu:after {
+            clear: both;
+         }
+
+         .slicknav_nav li,
+         .slicknav_nav ul {
+            display: block;
+         }
+
+         .slicknav_nav .slicknav_arrow {
+            font-size: 0.8em;
+            margin: 0 0 0 0.4em;
+         }
+
+         .slicknav_nav .slicknav_item a {
+            display: inline;
+         }
+
+         .slicknav_nav .slicknav_row,
+         .slicknav_nav a {
+            display: block;
+         }
+
+         .slicknav_nav .slicknav_parent-link a {
+            display: inline;
+         }
+
+         .slicknav_menu {
+            zoom: 1;
+            font-size: 16px;
+            background: #4c4c4c;
+            padding: 5px;
+         }
+
+         .slicknav_nav,
+         .slicknav_nav ul {
+            list-style: none;
+            overflow: hidden;
+            padding: 0;
+         }
+
+         .slicknav_menu .slicknav_icon-bar {
+            background-color: #fff;
+         }
+
+         .slicknav_btn {
+            margin: 5px 5px 6px;
+            text-decoration: none;
+            text-shadow: 0 1px 1px rgba(255, 255, 255, 0.75);
+            -webkit-border-radius: 4px;
+            -moz-border-radius: 4px;
+            border-radius: 4px;
+            background-color: #222;
+         }
+
+         .slicknav_nav {
+            clear: both;
+            color: #fff;
+            margin: 0;
+            font-size: 0.875em;
+         }
+
+         .slicknav_nav ul {
+            margin: 0 0 0 20px;
+         }
+
+         .slicknav_nav .slicknav_row,
+         .slicknav_nav a {
+            padding: 5px 10px;
+            margin: 2px 5px;
+         }
+
+         .slicknav_nav .slicknav_row:hover {
+            -webkit-border-radius: 6px;
+            -moz-border-radius: 6px;
+            border-radius: 6px;
+            background: #ccc;
+            color: #fff;
+         }
+
+         .slicknav_nav a {
+            text-decoration: none;
+            color: #fff;
+         }
+
+         .slicknav_nav a:hover {
+            -webkit-border-radius: 6px;
+            -moz-border-radius: 6px;
+            border-radius: 6px;
+            background: #ccc;
+            color: #222;
+         }
+
+         .slicknav_nav .slicknav_txtnode {
+            margin-left: 15px;
+         }
+
+         .slicknav_nav .slicknav_item a,
+         .slicknav_nav .slicknav_parent-link a {
+            padding: 0;
+            margin: 0;
+         }
+
+         .slicknav_brand {
+            float: left;
+            color: #fff;
+            font-size: 18px;
+            line-height: 30px;
+            padding: 7px 12px;
+            height: 44px;
+         }
+      </style>
+      <link rel="stylesheet" href="/css/custom.css" />
+      <link
+         rel="preload"
+         href="/css/runo.css"
+         as="style"
+         onload="
+            this.onload = null;
+            this.rel = 'stylesheet';
+         "
+      />
+      <noscript>
+         <link rel="stylesheet" href="/css/runo.css" />
+      </noscript>
+      <!-- intl-tel-input CSS -->
+      <link rel="preload" href="/css/intlTelInput.min.css" as="style" />
+      <link rel="stylesheet" href="/css/intlTelInput.min.css" media="print" onload="this.media = 'all'" />
+      <!-- Fallback for no-JS -->
+      <noscript>
+         <link rel="stylesheet" href="/css/intlTelInput.min.css" />
+      </noscript>
+      <!-- JS (defer) -->
+      <script src="/js/jquery-3.7.1.min.js" defer></script>
+      <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@17/build/js/intlTelInput.min.js" defer></script>
+      <!-- Google Tag Manager - INP Optimized -->
+      <script>
+         (function () {
+            'use strict';
+
+            if (window.gtmLoaderInstalled) return;
+            window.gtmLoaderInstalled = true;
+
+            window.dataLayer = window.dataLayer || [];
+
+            function loadGTM() {
+               if (window.gtmDidInit) return;
+               window.gtmDidInit = true;
+
+               window.dataLayer.push({
+                  'gtm.start': Date.now(),
+                  event: 'gtm.js'
+               });
+
+               var script = document.createElement('script');
+               script.async = true;
+               script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-M7SSPG7W';
+
+               document.head.appendChild(script);
+            }
+
+            function scheduleGTM() {
+               setTimeout(function () {
+                  if ('requestIdleCallback' in window) {
+                     requestIdleCallback(loadGTM, {
+                        timeout: 2000
+                     });
+                  } else {
+                     loadGTM();
+                  }
+               }, 6000);
+            }
+
+            if (document.readyState === 'complete') {
+               scheduleGTM();
+            } else {
+               window.addEventListener('load', scheduleGTM, {
+                  once: true
+               });
+            }
+         })();
+      </script>
+      <!-- End Google Tag Manager -->
+      <!-- End Google Tag Manager -->
+      <style>
+         .related-articles {
+            margin-top: 20px;
+            text-align: left;
+         }
+
+         .related-articles h3 {
+            font-weight: bold;
+            margin-bottom: 15px;
+         }
+
+         .related-articles ul {
+            list-style-type: disc;
+            padding-left: 20px;
+            color: #000;
+         }
+
+         .related-articles ul li {
+            margin: 7px 0px;
+         }
+
+         .related-articles a {
+            text-decoration: none;
+            color: #ff5730;
+            font-size: 18px;
+            margin: 5px 0px;
+         }
+
+         .related-articles a:hover {
+            text-decoration: underline;
+            color: #ff5730;
+         }
+
+         .wp-block-table {
+            overflow-x: auto;
+         }
+
+         .wp-block-table .has-fixed-layout td,
+         .wp-block-table .has-fixed-layout th {
+            word-break: break-word;
+         }
+      </style>
+      <style>
+         .blog-content p {
+            margin-bottom: 10px;
+         }
+
+         .wp-block-image {
+            width: 80%;
+            margin: 15px auto !important;
+         }
+
+         .blog-content h2 {
+            margin: 20px 0px !important;
+            font-size: 33px !important;
+            font-weight: 450 !important;
+         }
+
+         .blog-content h3 {
+            margin: 18px 0px !important;
+            font-weight: 600 !important;
+            font-size: 18px !important;
+         }
+
+         .blog-content h4 {
+            margin: 18px 0px !important;
+            font-weight: 600 !important;
+            font-size: 15px !important;
+         }
+
+         .table-responsive-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            width: 100%;
+         }
+
+         .has-fixed-layout {
+            width: 100%;
+            /* wider than viewport to enable scrolling */
+            border-collapse: collapse;
+            table-layout: fixed;
+            margin-bottom: 25px !important;
+         }
+
+         @media only screen and (max-width: 600px) {
+            .has-fixed-layout {
+               width: 800px;
+            }
+         }
+
+         @media only screen and (max-width: 600px) {
+            .wp-block-image {
+               width: 100%;
+               margin: 0 auto !important;
+            }
+
+            .blog-content h2 {
+               font-size: 22px !important;
+            }
+
+            .blog-content h3 {
+               font-size: 18px !important;
+            }
+
+            .blog-content h4 {
+               font-size: 15px !important;
+            }
+         }
+
+         .has-fixed-layout td,
+         .has-fixed-layout th {
+            border: 1px solid #ccc;
+            padding: 12px;
+            vertical-align: top;
+            text-align: left;
+         }
+
+         .has-fixed-layout tr:nth-child(1) td {
+            font-weight: bold;
+            background-color: #f5f5f5;
+         }
+
+         .product .card-text {
+            font-size: 15px !important;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-height: 44px;
+            /* optional: keeps card heights consistent */
+         }
+
+         .progress-container {
+            width: 100%;
+            height: 8px;
+            background: #f3f3f3;
+            position: fixed;
+            top: 85px;
+            left: 0;
+            z-index: 1;
+            transition: top 0.3s ease;
+         }
+
+         .progress-bar {
+            height: 100%;
+            background-color: #ff5730;
+            width: 0%;
+            transition: width 0.2s ease;
+         }
+
+         @media (max-width: 768px) {
+            .progress-container {
+               top: 67px !important;
+            }
+
+            .progress-container.scrolled {
+               top: 67px !important;
+            }
+         }
+
+         @media (min-width: 992px) and (max-width: 1038px) {
+            .progress-container {
+               top: 81px !important;
+            }
+
+            .progress-container.scrolled {
+               top: 81px !important;
+            }
+         }
+
+         @media (min-width: 1040px) and (max-width: 1366px) {
+            .progress-container {
+               top: 81px !important;
+            }
+
+            .progress-container.scrolled {
+               top: 81px !important;
+            }
+         }
+
+         @media (min-width: 769px) and (max-width: 991px) {
+            .progress-container {
+               top: 69px !important;
+            }
+
+            .progress-container.scrolled {
+               top: 69px !important;
+            }
+         }
+
+         @media (min-width: 1367px) {
+            .progress-container {
+               top: 81px !important;
+            }
+
+            .progress-container.scrolled {
+               top: 75px !important;
+            }
+         }
+
+         @media (min-width: 1600px) {
+            .progress-container {
+               top: 82px !important;
+            }
+
+            .progress-container.scrolled {
+               top: 75px !important;
+            }
+         }
+
+         @media (min-width: 1800px) {
+            .progress-container {
+               top: 81px !important;
+            }
+
+            .progress-container.scrolled {
+               top: 75px !important;
+            }
+         }
+
+         .active > .page-link,
+         .page-link.active {
+            z-index: 3;
+            color: var(--bs-pagination-active-color);
+            background-color: #ff5730 !important;
+            border-color: #ff5730 !important;
+         }
+
+         .page-link {
+            color: #ff5730 !important;
+         }
+
+         .active > .page-link,
+         .page-link.active {
+            color: #fff !important;
+         }
+
+         .page-link:focus {
+            z-index: 3;
+            color: var(--bs-pagination-focus-color);
+            background-color: var(--bs-pagination-focus-bg);
+            outline: 0;
+            box-shadow: 0 0 0 0.25rem rgb(244 67 54 / 29%) !important;
+         }
+
+         .blogs .card-title {
+            line-height: 1.5;
+         }
+
+         .blog-desc {
+            font-size: 15px !important;
+            white-space: normal;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            /* Truncate after 2 lines */
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+         }
+
+         .blog-content {
+            color: #222222;
+         }
+
+         .blog-feat {
+            margin: 0 auto;
+            border-radius: 20px;
+         }
+
+         .wp-block-image img {
+            width: 70% !important;
+            margin: 15px auto !important;
+            display: block !important;
+         }
+
+         @media only screen and (max-width: 600px) {
+            .wp-block-image img {
+               width: 100% !important;
+            }
+
+            .blog-feat {
+               width: 100%;
+            }
+         }
+
+         .post-content .blog-content {
+            text-align: left !important;
+         }
+
+         .banner-blog {
+            padding: 20px;
+            margin: 20px auto;
+            width: 60%;
+            background: #ff5730;
+            border-radius: 20px;
+         }
+
+         .wp-block-image .runo-sm {
+            width: 50% !important;
+            max-width: 50% !important;
+         }
+
+         @media only screen and (max-width: 768px) {
+            .wp-block-image .runo-sm {
+               width: 100% !important;
+               max-width: 100% !important;
+            }
+
+            .banner-blog {
+               width: 100%;
+            }
+         }
+      </style>
+      <style>
+         html {
+            scroll-behavior: smooth;
+         }
+
+         .blog-page {
+            max-width: 1400px;
+         }
+
+         .blog-article {
+            background: #fff;
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.05);
+         }
+
+         .blog-title {
+            font-weight: 800;
+            line-height: 1.15;
+         }
+
+         .toc-card {
+            background: #fff;
+            border: 1px solid #e9ecef;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+            padding: 18px;
+            z-index: 2;
+         }
+
+         .toc-head {
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #eef1f4;
+         }
+
+         .toc-title {
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #111827;
+            text-align: center;
+         }
+
+         .toc-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: calc(100vh - 140px);
+            overflow: auto;
+            padding-right: 6px;
+         }
+
+         .toc-link {
+            display: block;
+            text-decoration: none;
+            color: #111111;
+            background: #f8fafc;
+            border: 1px solid #edf2f7;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 14px;
+            line-height: 1.45;
+            transition: all 0.2s ease;
+            word-break: break-word;
+            margin: 3px 5px;
+         }
+
+         a .toc-link:hover,
+         .toc-link.active {
+            background: #ff573038;
+            color: #111;
+            transform: translateX(2px);
+         }
+
+         .toc-link.level-3 {
+            padding-left: 18px;
+            font-size: 13px;
+            background: #fbfcfe;
+         }
+
+         .blog-content h2 {
+            scroll-margin-top: 110px;
+            margin-top: 34px;
+            margin-bottom: 14px;
+            font-size: 28px;
+            font-weight: 800;
+         }
+
+         .toc-mobile-wrap {
+            position: sticky;
+            /**/
+            background: #fff;
+            padding-bottom: 12px;
+            top: 78px;
+            padding: 10px 5px;
+         }
+
+         .toc-mobile-btn {
+            width: 100%;
+            border: 1px solid #dfe4ea;
+            background: #fff;
+            color: #111827;
+            border-radius: 16px;
+            padding: 13px 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+         }
+
+         .toc-mobile-icon {
+            transition: transform 0.2s ease;
+         }
+
+         .toc-mobile-wrap.open .toc-mobile-icon {
+            transform: rotate(180deg);
+         }
+
+         .toc-mobile-panel {
+            display: none;
+            margin-top: 10px;
+         }
+
+         .toc-mobile-wrap.open .toc-mobile-panel {
+            display: block !important;
+         }
+
+         .mobile-toc-card {
+            border-radius: 18px;
+            max-height: 60vh;
+            overflow: auto;
+         }
+      </style>
+      <script src="/js/toc.js" defer></script>
+      <style>
+         .custom-blog-container {
+            width: 90%;
+            margin: 0 auto;
+         }
+
+         @media (max-width: 991.98px) {
+            .custom-blog-container {
+               width: 100%;
+            }
+         }
+
+         @media (min-width: 992px) and (max-width: 1800px) {
+            .custom-blog-container {
+               width: 100%;
+            }
+         }
+      </style>
+      <!-- Language Selector -->
+      <style>
+         
+
+         .summary-highlight p {
+            margin-bottom: 0px !important;
+         }
+      </style>
+   </head>
+   <body>
+      
+      
+      
+      <!-- Google Tag Manager (noscript) -->
+      <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M7SSPG7W" height="0" width="0" style="display: none; visibility: hidden"></iframe></noscript>
+      <!-- End Google Tag Manager (noscript) -->
+      <!-- Preloader Start -->
+      <div class="runo-preloader">
+         <div class="runo-preloader-inner">
+            <div class="runo-spinner"></div>
+            <div class="runo-logo">
+               <img src="/img/logo.png" alt="Runo Loading" />
+            </div>
+         </div>
+      </div>
+      <!-- Preloader End -->
+      <div class="progress-container">
+         <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <script>
+         window.addEventListener('load', function () {
+            var $ = jQuery;
+
+            var progressBar = $('#progressBar');
+            var progressContainer = $('.progress-container');
+
+            progressContainer.hide();
+
+            $(window).on('scroll', function () {
+               var scrollTop = $(document).scrollTop();
+               var scrollHeight = $(document).height() - $(window).height();
+               var scrolled = (scrollTop / scrollHeight) * 100;
+
+               progressBar.css('width', scrolled + '%');
+
+               if (scrolled >= 5) {
+                  progressContainer.show();
+               } else {
+                  progressContainer.hide();
+               }
+
+               if (window.innerWidth >= 768) {
+                  progressContainer.toggleClass('scrolled', scrollTop > 0);
+               }
+            });
+         });
+      </script>
+      <!-- Modal -->
+      <div class="modal" id="requestDemoModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+         <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+               <button type="button" class="btn-close runo-demo-close" data-bs-dismiss="modal" aria-label="Close"></button>
+               <div class="modal-body">
+                  <div class="runo-demo-layout">
+                     <div class="runo-demo-left">
+                        <h2 id="modalTitle">See Runo in Action.</h2>
+                        <form id="demo-form" class="runo-demo-form" method="POST" data-page-name="Product" data-uuid="68f3d8b4-758c-4e8f-96ec-564d1b2c1051">
+                           <div class="mb-1 runo-demo-field">
+                              <input type="text" name="your_name" class="form-control" id="name" aria-label="Name" placeholder="Name" />
+                              <small class="text-danger d-none" id="nameError">Name is required.</small>
+                           </div>
+                           <div class="mb-1 runo-demo-field">
+                              <input type="email" name="your_email" class="form-control" id="email" aria-label="Email address" placeholder="Work Email Address" />
+                              <small class="text-danger d-none" id="emailError">Valid email is required.</small>
+                           </div>
+                           <div class="mb-1 runo-demo-field">
+                              <input type="tel" name="your_phone" class="form-control" id="phone" aria-label="Phone number" placeholder="Phone Number" autocomplete="tel" />
+                              <small class="text-danger d-none" id="phoneError">Enter a valid phone number.</small>
+                           </div>
+                           <div class="mb-1 runo-demo-field runo-demo-half">
+                              <input type="text" name="your_company" class="form-control" id="comp_name" aria-label="Company name" placeholder="Company Name" />
+                              <small class="text-danger d-none" id="comp_nameError">Company Name is required.</small>
+                           </div>
+                           <div class="mb-1 runo-demo-field runo-demo-half">
+                              <select name="custom_Sales/Calling Team Size" class="form-select" id="agents" aria-label="Number of calling agents">
+                                 <option value="" disabled selected style="color: #858585">No. of Calling Agents</option>
+                                 <option value="Gt 100">>100</option>
+                                 <option value="50-100">50-100</option>
+                                 <option value="21-50">21-50</option>
+                                 <option value="11-20">11-20</option>
+                                 <option value="6-10">6-10</option>
+                                 <option value="1-5">1-5</option>
+                              </select>
+                              <small class="text-danger d-none" id="agentsError">Please select an option.</small>
+                           </div>
+                           <div style="position: absolute; left: -5000px; width: 1px; height: 1px; overflow: hidden" aria-hidden="true">
+                              <label for="dwebsite">Website</label>
+                              <input type="text" id="dwebsite" tabindex="-1" autocomplete="off" />
+                           </div>
+                           <div class="mb-2 runo-demo-requirements">
+                              <button type="button" class="form-select text-start" id="businessRequirementBtn" aria-controls="businessRequirementBox" aria-expanded="false">Please Select Business Requirement(s)</button>
+                              <div id="businessRequirementBox" class="requirement-box d-none">
+                                 <div class="form-check">
+                                    <input class="form-check-input requirementCheck" type="checkbox" value="Cloud Telephony Virtual Numbers" id="req2" />
+                                    <label class="form-check-label" for="req2">Cloud telephony (Virtual number)</label>
+                                 </div>
+                                 <div class="form-check">
+                                    <input class="form-check-input requirementCheck" type="checkbox" value="SIM-Based Call Management" id="req3" />
+                                    <label class="form-check-label" for="req3">SIM-Based Call Management</label>
+                                 </div>
+      
+                                 <div class="form-check">
+                                    <input class="form-check-input requirementCheck" type="checkbox" value="Intuitive CRM" id="req5" />
+                                    <label class="form-check-label" for="req5">Intuitive CRM</label>
+                                 </div>
+                                 <div class="form-check">
+                                    <input class="form-check-input requirementCheck" type="checkbox" value="Integration With Existing CRM" id="req6" />
+                                    <label class="form-check-label" for="req6">Integration with Existing CRM</label>
+                                 </div>
+                                 <div class="form-check">
+                                    <input class="form-check-input requirementCheck" type="checkbox" value="Others" id="reqOther" />
+                                    <label class="form-check-label" for="reqOther">Others</label>
+                                 </div>
+                              </div>
+                              <small class="text-danger d-none" id="requirementError">Please select at least one business requirement.</small>
+                           </div>
+                           <div class="mb-2 d-none" id="otherRequirementWrapper">
+                              <input type="text" class="form-control" id="otherRequirement" aria-label="Specify your requirement" placeholder="Specify your Requirement" />
+                              <small class="text-danger d-none" id="otherRequirementError">Please specify your requirement.</small>
+                           </div>
+                           <div class="form-check mb-2" style="font-size: 12px">
+                              <input class="form-check-input" type="checkbox" id="policyCheck" name="policy_consent" value="yes" checked />
+                              <label class="form-check-label" for="policyCheck" style="font-size: 12px !important; line-height: 1.8">
+                                 I agree to the
+                                 <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+                                 and consent to receive communication via WhatsApp.
+                              </label>
+                           </div>
+                           <button type="submit" id="demo-form-btn" class="btn-default-dark btn-highlighted" style="width: 100%">
+                              <span class="btn-text">Pick a Slot</span>
+      
+                              <span class="spinner-border spinner-border-sm ms-2 d-none" role="status" aria-hidden="true"></span>
+                           </button>
+                        </form>
+                     </div>
+                     <aside class="runo-demo-right" aria-label="What to expect in your demo">
+                        <div>
+                           <h3>In your 30-minute personalised demo, see how you can:</h3>
+                           <ul class="runo-demo-benefits">
+                              <li>
+                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
+                                 <span>
+                                    <strong>Reach more customers:</strong>
+                                    Improve call connects with SIM and cloud calling.
+                                 </span>
+                              </li>
+                              <li>
+                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
+                                 <span>
+                                    <strong>Get complete visibility into sales activity:</strong>
+                                    Track calls, customer interactions and team performance in one place.
+                                 </span>
+                              </li>
+                              <li>
+                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
+                                 <span>
+                                    <strong>Turn conversations into better decisions:</strong>
+                                    Uncover customer intent, call quality and coaching opportunities with AI.
+                                 </span>
+                              </li>
+                           </ul>
+                        </div>
+                        <div class="runo-demo-brand">
+                           <img src="https://runo.ai/img/logo.png" alt="Runo" width="96" />
+                           <div class="runo-demo-rating">
+                              <span class="runo-demo-stars" aria-hidden="true">★★★★★</span>
+                              <strong>4.9</strong>
+                              <span class="runo-demo-rating-divider" aria-hidden="true"></span>
+                              <span class="runo-demo-downloads">1L+ Downloads</span>
+                           </div>
+                        </div>
+                     </aside>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+      <!-- Thank You Modal -->
+      <div class="modal fade" id="thankYouModal" tabindex="-1" aria-hidden="true">
+         <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center p-4">
+               <img src="/img/success.webp" alt="success" style="margin: 10px auto; display: block; width: 50px" />
+               <h5 class="mb-3">Thank you!</h5>
+               <p style="margin-bottom: 5px">Your submission has been received. Our team will get back to you shortly.</p>
+               <button type="button" class="btn-default-dark btn-highlighted mt-3" data-bs-dismiss="modal">Close</button>
+            </div>
+         </div>
+      </div>
+      <div class="modal fade" id="thankYouModal2" tabindex="-1" aria-hidden="true">
+         <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center p-4">
+               <img src="/img/success.webp" alt="success" style="margin: 10px auto; display: block; width: 50px" />
+               <h5 class="mb-3">Thank you for your interest!</h5>
+               <p style="margin-bottom: 5px">Your request has been received. Our team will reach out soon to help you make the most of your 10-day free trial.</p>
+               <button type="button" class="btn-default-dark btn-highlighted mt-3" data-bs-dismiss="modal">Close</button>
+            </div>
+         </div>
+      </div>
+      <!-- Header Start -->
+      <header class="rn26-main-header rn26-header">
+            <div class="container rn26-header-sticky">
+               <nav class="rn26-navbar rn26-navbar-expand-lg">
+                  <div class="rn26-container">
+                     <a class="rn26-navbar-brand" href="/"><img alt="Runo CRM" src="https://runo.ai/img/logo.png" width="100" /></a>
+                     <button aria-controls="rn26-navigation" aria-expanded="false" aria-label="Toggle navigation" class="rn26-navbar-toggler rn26-toggle" type="button">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                     </button>
+                     <div class="rn26-collapse rn26-navbar-collapse rn26-main-menu" id="rn26-navigation">
+                        <div class="rn26-nav-menu-wrapper">
+                           <ul class="rn26-navbar-nav" id="rn26-menu">
+                              <li class="rn26-nav-item rn26-submenu rn26-mega-menu">
+                                 <button aria-controls="rn26-solutions" aria-expanded="false" class="rn26-nav-link rn26-trigger" type="button">
+                                    Solutions
+                                    <span class="rn26-chevron"></span>
+                                 </button>
+                                 <div class="rn26-submenu-list rn26-panel" id="rn26-solutions">
+                                    <div class="rn26-panel-inner">
+                                       <div class="rn26-panel-top">
+                                          <div>
+                                             <span class="rn26-eyebrow">EXPLORE SOLUTIONS</span>
+                                             <h3>Smarter conversations. Better customer management.</h3>
+                                          </div>
+                                       </div>
+                                       <div class="rn26-solution-grid">
+                                          <section>
+                                             <h4>
+                                                <a class="rn26-solution-main" href="/business-calling/">
+                                                   <span class="rn26-tile-icon">
+                                                      <svg aria-hidden="true" class="rn26-icon-svg" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="22"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.7 3a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.2-1.3a2 2 0 0 1 2.1-.5l3 .7a2 2 0 0 1 1.7 2z"></path></svg>
+                                                   </span>
+                                                   <span>Business Calling</span>
+                                                   <span aria-hidden="true" class="rn26-solution-arrow">→</span>
+                                                </a>
+                                             </h4>
+                                             <ul>
+                                                <li><a href="/business-calling/sim-based-business-calling">SIM-Based Business Calling</a></li>
+                                                <li><a href="/business-calling/cloud-telephony">Cloud Telephony</a></li>
+                                                <li><a href="/business-calling/auto-dialer-software">Auto Dialer</a></li>
+                                                <li><a href="/business-calling/call-tracking-recording">Call Tracking &amp; Recording</a></li>
+                                             </ul>
+                                          </section>
+                                          <section>
+                                             <h4>
+                                                <a class="rn26-solution-main" href="/ai-call-analytics/">
+                                                   <span class="rn26-tile-icon rn26-ai-insights-icon">
+                                                      <svg aria-hidden="true" class="rn26-icon-svg" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="22"><path d="M3 12h3l3-8 4 16 3-8h5"></path></svg>
+                                                   </span>
+                                                   <span>AI Insights</span>
+                                                   <span aria-hidden="true" class="rn26-solution-arrow">→</span>
+                                                </a>
+                                             </h4>
+                                             <ul>
+                                                <li><a href="/ai-call-analytics/ai-call-summaries-transcription">AI Call Summary &amp; Transcription</a></li>
+                                                <li><a href="/ai-call-analytics/ai-customer-insights">AI Customer Insights</a></li>
+                                                <li><a href="/ai-call-analytics/agent-insights">Agent Insights</a></li>
+                                             </ul>
+                                          </section>
+                                          <section>
+                                             <h4>
+                                                <a class="rn26-solution-main" href="/crm-management/">
+                                                   <span class="rn26-tile-icon">
+                                                      <svg aria-hidden="true" class="rn26-icon-svg" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="22">
+                                                         <circle cx="9" cy="7" r="4"></circle>
+                                                         <path d="M2 21v-2a7 7 0 0 1 14 0v2M17 3a4 4 0 0 1 0 8m2 3a6 6 0 0 1 3 5v2"></path>
+                                                      </svg>
+                                                   </span>
+                                                   <span>CRM &amp; Customer Management</span>
+                                                   <span aria-hidden="true" class="rn26-solution-arrow">→</span>
+                                                </a>
+                                             </h4>
+                                             <ul>
+                                                <li><a href="/crm-management/lead-management-follow-up">Lead Management &amp; Follow-Up</a></li>
+                                                <li><a href="/crm-management/customer-management">Customer Management</a></li>
+                                                <li><a href="/crm-management/workflow-automation">Workflow Automation</a></li>
+                                                <li><a href="/crm-management/reporting-team-visibility">Reporting &amp; Team Visibility</a></li>
+                                             </ul>
+                                          </section>
+                                          <section class="rn26-also-explore">
+                                             <h4>Also Explore</h4>
+                                             <div class="rn26-explore-links">
+                                                <a class="rn26-explore-link" href="/whatsapp-business">
+                                                   <span class="rn26-tile-icon">
+                                                      <svg aria-hidden="true" class="rn26-icon-svg rn26-whatsapp-icon" fill="none" focusable="false" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24" width="22">
+                                                         <path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z"></path>
+                                                         <path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="2.4"></path>
+                                                      </svg>
+                                                   </span>
+                                                   <span class="rn26-explore-copy">
+                                                      <strong>WhatsApp Business (WABA)</strong>
+                                                   </span>
+                                                   <span aria-hidden="true" class="rn26-explore-arrow">↗</span>
+                                                </a>
+                                             </div>
+                                          </section>
+                                       </div>
+                                    </div>
+                                    <div class="rn26-panel-bottom">
+                                       <span>Business Calling Made Smarter</span>
+                                       <a data-bs-target="#requestDemoModal" data-bs-toggle="modal" href="#">Book a personalized demo →</a>
+                                    </div>
+                                 </div>
+                              </li>
+                              <!-- Industries menu temporarily hidden; add it back when industry pages are ready.
+                     <li class="rn26-nav-item rn26-submenu rn26-mega-menu">
+                        <button aria-controls="rn26-panel-1" aria-expanded="false" class="rn26-nav-link rn26-trigger" type="button">
+                           Industries
+                           <span class="rn26-chevron"></span>
+                        </button>
+                        <div class="rn26-submenu-list rn26-panel" id="rn26-panel-1">
+                           <div class="rn26-panel-inner">
+                              <span class="rn26-eyebrow">SOLUTIONS BY INDUSTRY</span>
+                              <h3>Made for the way your team works</h3>
+                              <div class="rn26-link-grid">
+                                 <a href="/industries/real-estate">
+                                    <span class="rn26-tile-icon">
+                                       <svg aria-hidden="true" class="rn26-icon-svg" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+                                          <path d="m3 10 9-7 9 7"></path>
+                                          <path d="M5 9.5V21h14V9.5M9 21v-7h6v7"></path>
+                                       </svg>
+                                    </span>
+                                    <span>
+                                       <strong>Real Estate</strong>
+                                       <small>Follow up with every lead</small>
+                                    </span>
+                                 </a>
+                                 <a href="/industries/education">
+                                    <span class="rn26-tile-icon">
+                                       <svg aria-hidden="true" class="rn26-icon-svg" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+                                          <path d="m3 8 9-5 9 5-9 5-9-5Z"></path>
+                                          <path d="M7 10.5V16c3.2 2.5 6.8 2.5 10 0v-5.5M21 8v7"></path>
+                                       </svg>
+                                    </span>
+                                    <span>
+                                       <strong>Education</strong>
+                                       <small>Manage enquiries and admissions</small>
+                                    </span>
+                                 </a>
+                                 <a href="/industries/healthcare">
+                                    <span class="rn26-tile-icon">
+                                       <svg aria-hidden="true" class="rn26-icon-svg" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+                                          <path d="M12 21s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.2-8 11-8 11Z"></path>
+                                          <path d="M8 12h2.5l1.2-2.5 1.7 5 1.1-2.5H17"></path>
+                                       </svg>
+                                    </span>
+                                    <span>
+                                       <strong>Healthcare</strong>
+                                       <small>Improve patient communication</small>
+                                    </span>
+                                 </a>
+                                 <a href="/industries/financial-services">
+                                    <span class="rn26-tile-icon">
+                                       <svg aria-hidden="true" class="rn26-icon-svg" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+                                          <path d="M3 9 12 3l9 6"></path>
+                                          <path d="M5 10h14M6 10v8m4-8v8m4-8v8m4-8v8M4 21h16M3 18h18"></path>
+                                       </svg>
+                                    </span>
+                                    <span>
+                                       <strong>Financial Services</strong>
+                                       <small>Coordinate customer outreach</small>
+                                    </span>
+                                 </a>
+                                 <a href="/industries/travel">
+                                    <span class="rn26-tile-icon">
+                                       <svg aria-hidden="true" class="rn26-icon-svg" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+                                          <path d="m21 3-7.2 18-3.7-7.1L3 10.2 21 3Z"></path>
+                                          <path d="m10.1 13.9 4.8-4.8"></path>
+                                       </svg>
+                                    </span>
+                                    <span>
+                                       <strong>Travel &amp; Hospitality</strong>
+                                       <small>Respond to enquiries faster</small>
+                                    </span>
+                                 </a>
+
+                                 <a href="/industries/architecture-interior-design">
+                                    <span class="rn26-tile-icon">
+                                       <svg aria-hidden="true" class="rn26-icon-svg" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24">
+                                          <path d="M3 21V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v16H3Z"></path>
+                                          <path d="M3 13h8v8M11 3v6h10M15 13h3v3h-3zM14 21v-3h7"></path>
+                                       </svg>
+                                    </span>
+                                    <span>
+                                       <strong>Architecture &amp; Interior Design</strong>
+                                       <small>Manage design enquiries and client conversations</small>
+                                    </span>
+                                 </a>
+                              </div>
+                           </div>
+                        </div>
+                     </li>
+                     -->
+                              <li class="rn26-nav-item"><a class="rn26-nav-link" href="/pricing">Pricing</a></li>
+                              <li class="rn26-nav-item rn26-submenu rn26-mega-menu">
+                                 <button aria-controls="rn26-panel-3" aria-expanded="false" class="rn26-nav-link rn26-trigger" type="button">
+                                    Resources
+                                    <span class="rn26-chevron"></span>
+                                 </button>
+                                 <div class="rn26-submenu-list rn26-panel" id="rn26-panel-3">
+                                    <div class="rn26-panel-inner">
+                                       <span class="rn26-eyebrow">LEARN &amp; GET SUPPORT</span>
+                                       <div class="rn26-link-grid">
+                                          <a href="/blog/">
+                                             <span class="rn26-tile-icon">
+                                                <svg aria-hidden="true" class="rn26-icon-svg" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+                                                   <path d="M5 3h10l4 4v14H5z"></path>
+                                                   <path d="M14 3v5h5M8 12h8m-8 4h8"></path>
+                                                </svg>
+                                             </span>
+                                             <span>
+                                                <strong>Blog</strong>
+                                                <small>Insights and practical guides</small>
+                                             </span>
+                                          </a>
+                                          <a href="https://docs.runo.in/">
+                                             <span class="rn26-tile-icon">
+                                                <svg aria-hidden="true" class="rn26-icon-svg" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+                                                   <path d="M5 3h10l4 4v14H5z"></path>
+                                                   <path d="M14 3v5h5M8 12h8m-8 4h8"></path>
+                                                </svg>
+                                             </span>
+                                             <span>
+                                                <strong>Documentation</strong>
+                                                <small>Guides and setup help</small>
+                                             </span>
+                                          </a>
+                                          <a href="/integrations">
+                                             <span class="rn26-tile-icon">
+                                                <svg aria-hidden="true" class="rn26-icon-svg" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24">
+                                                   <path d="M9 7V3M15 7V3"></path>
+                                                   <path d="M7 7h10v4a5 5 0 0 1-10 0V7Z"></path>
+                                                   <path d="M12 16v5"></path>
+                                                </svg>
+                                             </span>
+                                             <span>
+                                                <strong>Integrations</strong>
+                                                <small>Connect your tools</small>
+                                             </span>
+                                          </a>
+                                          <a href="/faq">
+                                             <span class="rn26-tile-icon">
+                                                <svg aria-hidden="true" class="rn26-icon-svg" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+                                                   <circle cx="12" cy="12" r="9"></circle>
+                                                   <path d="M9.7 9a2.4 2.4 0 1 1 4.2 1.6c-1.2 1.1-1.9 1.5-1.9 3m0 3h.01"></path>
+                                                </svg>
+                                             </span>
+                                             <span>
+                                                <strong>FAQs</strong>
+                                                <small>Answers to common questions</small>
+                                             </span>
+                                          </a>
+                                          <a href="/tutorials">
+                                             <span class="rn26-tile-icon">
+                                                <svg aria-hidden="true" class="rn26-icon-svg" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+                                                   <circle cx="12" cy="12" r="9"></circle>
+                                                   <path d="m10 8 6 4-6 4V8Z"></path>
+                                                </svg>
+                                             </span>
+                                             <span>
+                                                <strong>Tutorials</strong>
+                                                <small>Learn step by step</small>
+                                             </span>
+                                          </a>
+                                          <a href="/runo-updates">
+                                             <span class="rn26-tile-icon">
+                                                <svg aria-hidden="true" class="rn26-icon-svg" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+                                                   <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"></path>
+                                                   <path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"></path>
+                                                </svg>
+                                             </span>
+                                             <span>
+                                                <strong>What's New</strong>
+                                                <small>Product updates</small>
+                                             </span>
+                                          </a>
+                                       </div>
+                                    </div>
+                                 </div>
+                              </li>
+                              <li class="rn26-nav-item rn26-submenu rn26-mega-menu">
+                                 <button aria-controls="rn26-panel-2" aria-expanded="false" class="rn26-nav-link rn26-trigger" type="button">
+                                    About
+                                    <span class="rn26-chevron"></span>
+                                 </button>
+                                 <div class="rn26-submenu-list rn26-panel" id="rn26-panel-2">
+                                    <div class="rn26-panel-inner">
+                                       <span class="rn26-eyebrow">GET TO KNOW RUNO</span>
+                                       <div class="rn26-link-grid">
+                                          <a href="/about-us">
+                                             <span class="rn26-tile-icon">
+                                                <svg aria-hidden="true" class="rn26-icon-svg" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+                                                   <circle cx="12" cy="12" r="9"></circle>
+                                                   <path d="M12 11v5m0-8h.01"></path>
+                                                </svg>
+                                             </span>
+                                             <span>
+                                                <strong>About Us</strong>
+                                                <small>Our story and mission</small>
+                                             </span>
+                                          </a>
+                                          <a href="/newsroom">
+                                             <span class="rn26-tile-icon">
+                                                <svg aria-hidden="true" class="rn26-icon-svg" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+                                                   <rect height="18" rx="2" width="16" x="4" y="3"></rect>
+                                                   <path d="M8 7h8M8 11h8M8 15h4"></path>
+                                                </svg>
+                                             </span>
+                                             <span>
+                                                <strong>Newsroom</strong>
+                                                <small>Latest company announcements</small>
+                                             </span>
+                                          </a>
+                                          <a href="/partners">
+                                             <span class="rn26-tile-icon">
+                                                <svg aria-hidden="true" class="rn26-icon-svg" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+                                                   <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"></path>
+                                                   <path d="m8.5 12 2.2 2.2 4.8-4.8"></path>
+                                                </svg>
+                                             </span>
+                                             <span>
+                                                <strong>Partners</strong>
+                                                <small>Grow together with Runo</small>
+                                             </span>
+                                          </a>
+                                          <a href="/contact">
+                                             <span class="rn26-tile-icon">
+                                                <svg aria-hidden="true" class="rn26-icon-svg" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24">
+                                                   <rect height="14" rx="2" width="18" x="3" y="5"></rect>
+                                                   <path d="m4 7 8 6 8-6"></path>
+                                                </svg>
+                                             </span>
+                                             <span>
+                                                <strong>Contact Us</strong>
+                                                <small>Talk to our team</small>
+                                             </span>
+                                          </a>
+                                       </div>
+                                    </div>
+                                 </div>
+                              </li>
+                           </ul>
+                        </div>
+                        <div class="rn26-actions">
+                           <a class="rn26-login rn26-login track-trail-btn runo-web-crm" data-label="Login - Header" href="https://web.runo.in/">Login</a>
+                           <a class="header-btn-dark track-btn" data-bs-target="#requestDemoModal" data-bs-toggle="modal" data-label="book a demo - Home Header" href="#">Book a Demo</a>
+                           <!-- LANGUAGE SWITCHER -->
+                           <div class="rt-lang-wrapper notranslate" id="langWrapper" translate="no">
+                              <button type="button" class="rt-lang-btn notranslate" id="rt-lang-btn" aria-label="Select language" aria-haspopup="listbox" aria-expanded="false" aria-controls="rt-lang-menu" translate="no">
+                                 <span class="rt-lang-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                       <path d="M12 2C6.477 2 2 6.477 2 12C2 17.523 6.477 22 12 22C17.523 22 22 17.523 22 12C22 6.477 17.523 2 12 2Z" stroke="#ff5430" stroke-width="2" />
+                                       <path d="M2 12H22" stroke="#ff5430" stroke-width="2" stroke-linecap="round" />
+                                       <path d="M12 2C14.5 4.7 16 8.2 16 12C16 15.8 14.5 19.3 12 22" stroke="#ff5430" stroke-width="2" stroke-linecap="round" />
+                                       <path d="M12 2C9.5 4.7 8 8.2 8 12C8 15.8 9.5 19.3 12 22" stroke="#ff5430" stroke-width="2" stroke-linecap="round" />
+                                    </svg>
+                                 </span>
+                              </button>
+                              <div class="rt-lang-menu notranslate" id="rt-lang-menu" role="listbox" aria-label="Select language" translate="no">
+                                 <button type="button" class="rt-lang-item notranslate" data-lang="en" translate="no">English</button>
+                                 <button type="button" class="rt-lang-item notranslate" data-lang="es" translate="no">Spanish</button>
+                                 <button type="button" class="rt-lang-item notranslate" data-lang="fr" translate="no">French</button>
+                                 <button type="button" class="rt-lang-item notranslate" data-lang="pt" translate="no">Portuguese</button>
+                                 <button type="button" class="rt-lang-item notranslate" data-lang="de" translate="no">German</button>
+                                 <button type="button" class="rt-lang-item notranslate" data-lang="ru" translate="no">Russian</button>
+                                 <button type="button" class="rt-lang-item notranslate" data-lang="it" translate="no">Italian</button>
+                                 <button type="button" class="rt-lang-item notranslate" data-lang="nl" translate="no">Dutch</button>
+                                 <button type="button" class="rt-lang-item notranslate" data-lang="pl" translate="no">Polish</button>
+                              </div>
+                           </div>
+                           <div class="rn26-app-header-icons">
+                              <a aria-label="Runo on App Store" class="rn26-app-ios" href="https://apps.apple.com/us/app/runo-outbound-call-center-crm/id1528004506" rel="noopener noreferrer" target="_blank"><img alt="App Store" src="https://runo.ai/img/app-ico.png" width="30" /></a>
+                              <a aria-label="Runo on Google Play" class="rn26-app-android" href="https://play.google.com/store/apps/details?id=in.runo.call_crm&amp;hl=en_IN" rel="noopener noreferrer" target="_blank"><img alt="Google Play" src="https://runo.ai/img/play-ico.png" width="30" /></a>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </nav>
+            </div>
+         </header>
+
+         <div id="google_translate_element" class="notranslate" translate="no"></div>
+         <div id="langOverlay" aria-hidden="true"></div>
+
+      <!-- Header End -->
+      <!-- Header End -->
+      
