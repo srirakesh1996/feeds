@@ -866,5 +866,52 @@
             }
          })();
       </script>
+         <script>
+         document.addEventListener('DOMContentLoaded', function () {
+            'use strict';
+
+            let modalTriggered = false;
+            const scrollThreshold = 30;
+
+            function checkScroll() {
+               if (modalTriggered) return;
+
+               const scrollTop = window.scrollY;
+               const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+
+               if (scrollHeight <= 0) return;
+
+               const scrollPercentage = (scrollTop / scrollHeight) * 100;
+
+               if (scrollPercentage >= scrollThreshold) {
+                  const modalElement = document.getElementById('requestDemoModal');
+
+                  if (!modalElement || typeof bootstrap === 'undefined') return;
+
+                  // Avoid opening when another modal is already visible.
+                  if (document.querySelector('.modal.show')) return;
+
+                  modalTriggered = true;
+
+                  const demoModal = bootstrap.Modal.getOrCreateInstance(modalElement);
+                  demoModal.show();
+
+                  window.removeEventListener('scroll', checkScroll);
+               }
+            }
+
+            // Prevent automatic reopening if the visitor opens the form manually.
+            const modalElement = document.getElementById('requestDemoModal');
+
+            if (modalElement) {
+               modalElement.addEventListener('show.bs.modal', function () {
+                  modalTriggered = true;
+                  window.removeEventListener('scroll', checkScroll);
+               });
+            }
+
+            window.addEventListener('scroll', checkScroll, {passive: true});
+         });
+      </script>
    </body>
 </html>
