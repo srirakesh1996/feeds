@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="./articles.css">
 </head>
 <body>
+<aside id="preparedDownload" class="prepared-download" hidden aria-live="polite"><div><strong>File ready</strong><p>If the download did not start, click the link below.</p><a id="preparedDownloadLink" class="btn primary"></a></div><button type="button" id="dismissDownload" class="btn" aria-label="Close download">Close</button></aside>
 <header class="top"><div><strong>Runo Insights Publisher</strong><br><small>Rich-text editor · Google Docs copy & paste · Chrome or Edge</small></div><span class="pill">AVIF conversion · HTML + ZIP export</span></header>
 <div style="max-width:1600px;margin:10px auto 0;padding:0 16px"><div style="background:#eef8ff;border:1px solid #c9e4f5;border-radius:10px;padding:10px 13px;font-size:12px;color:#164565"><b>GitHub Pages:</b> Open this publisher using its HTTPS GitHub Pages URL. Copy your Google Docs article and paste it directly into the editor. All accessible article images and the featured image are converted to AVIF before export. Use HTTPS or localhost.</div></div>
 <section class="panel library" aria-labelledby="libraryTitle">
@@ -33,14 +34,14 @@
 </div>
 <h3>SEO metadata</h3>
 <div class="field"><label for="metaTitle">Meta title</label><input id="metaTitle" placeholder="Optional — H1 is used when blank"></div>
-<div class="field"><label for="metaDescription">Meta description</label><textarea id="metaDescription" rows="2" placeholder="Optional — omitted when blank"></textarea></div>
+<div class="field"><label for="metaDescription">Meta description</label><textarea id="metaDescription" rows="2" placeholder="Optional — uses quick summary or article text when blank"></textarea></div>
 <div class="grid">
  <div class="field"><label for="keywords">Meta keywords</label><input id="keywords" placeholder="Optional, comma-separated"></div>
  <div class="field"><label for="canonical">Canonical URL *</label><input id="canonical" type="url" placeholder="https://runo.ai/insights/your-insight/"></div>
  <div class="field"><label for="robots">Robots</label><select id="robots"><option>index, follow</option><option>noindex, follow</option><option>noindex, nofollow</option></select></div>
 </div>
 <h3>Featured image</h3>
-<div class="field"><label for="featured">Upload featured image</label><input id="featured" type="file" accept="image/*"><span class="hint">PNG/JPG/WebP/AVIF inputs are converted to AVIF. The featured image filename is taken from the last segment of the canonical URL, without .html.</span></div>
+<div class="field"><label for="featured">Upload featured image</label><input id="featured" type="file" accept="image/*"><span class="hint">PNG/JPG/WebP/AVIF inputs are converted to AVIF. All images are exported to assets/[canonical-slug]/. The featured image uses the last segment of the canonical URL without .html; content images use numbered AVIF filenames.</span></div>
 <div id="featuredInfo" class="asset-summary" hidden></div><div><button type="button" id="clearFeatured" class="btn" hidden>Remove featured image</button></div><div class="field"><label for="featuredAlt">Featured image alt text</label><input id="featuredAlt" placeholder="Describe the image"></div>
 <div class="field"><label for="summary">Quick summary (optional)</label><textarea id="summary" rows="3" placeholder="Short article summary; leave blank to hide this section"></textarea></div>
 <h3>Insight content</h3>
