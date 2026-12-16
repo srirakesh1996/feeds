@@ -194,6 +194,12 @@ function setPageMetadata(doc,{title,desc,keys,canonical,robots,socialImage}){
 }
 
 async function manifest(canonical,{editor,localImages,featuredFile,featuredError}=liveContext()){if(featuredError)throw new Error('Featured image failed conversion. Re-upload or clear it before preview.');const files=[],map=new Map(),used=new Set();let featuredName='';if(featuredFile){if(!await verifyAvif(featuredFile))throw new Error('Featured image is not valid AVIF.');featuredName=canonicalFeaturedName(canonical);used.add(featuredName.toLowerCase());files.push({name:featuredName,file:featuredFile});}let i=0;for(const img of editor.querySelectorAll('img')){const src=img.getAttribute('src')||'',f=localImages.get(src);i++;if(!f||!await verifyAvif(f))throw new Error('Content image '+i+' is missing or not AVIF. Replace or remove it in the image list.');if(map.has(src))continue;let n=i+'.avif';while(used.has(n.toLowerCase()))n='content-'+n;used.add(n.toLowerCase());map.set(src,n);files.push({name:n,file:f});}return {files,map,featuredName};}
+// A header copied from a standalone HTML file may still have closing document tags.
+ // Remove only terminal closes (and keep any trailing HTML comments), so the article and footer can be inserted.
+function normalizeHeaderTemplate(source){
+ return source.replace(/(?:<\/body\s*>\s*)?<\/html\s*>(?=\s*(?:<!--[\s\S]*?-->\s*)*$)/i,'')
+  .replace(/<\/body\s*>(?=\s*(?:<!--[\s\S]*?-->\s*)*$)/i,'');
+}
 async function loadWebsiteTemplate(){
  if(location.protocol==='file:')throw new Error('Serve the publisher through localhost or HTTPS so header.html and footer.html can be loaded.');
  $('templateState').textContent='Loading website templates…';
@@ -203,7 +209,8 @@ async function loadWebsiteTemplate(){
    if(!response.ok)throw new Error(name+' returned HTTP '+response.status);
    return response.text();
   }));
-  if(!/<head(?:\s|>)/i.test(parts[0])||!/<body(?:\s|>)/i.test(parts[0])||!/<\/head\s*>/i.test(parts[0])||/<\/body\s*>/i.test(parts[0])||/<\/html\s*>/i.test(parts[0])||!/<footer(?:\s|>)/i.test(parts[1])||!/<\/body\s*>/i.test(parts[1])||!/<\/html\s*>/i.test(parts[1]))throw new Error('Invalid template structure. header.html must open the document; footer.html must contain the footer and close it.');
+  parts[0]=normalizeHeaderTemplate(parts[0]);
+  if(!/<head(?:\s|>)/i.test(parts[0])||!/<body(?:\s|>)/i.test(parts[0])||!/<\/head\s*>/i.test(parts[0])||/<\/body\s*>/i.test(parts[0])||/<\/html\s*>/i.test(parts[0])||!/<footer(?:\s|>)/i.test(parts[1])||!/<\/body\s*>/i.test(parts[1])||!/<\/html\s*>/i.test(parts[1]))throw new Error('Invalid template structure. header.html must contain the opening html, head, and body and end after the website header; footer.html must contain the footer and close body and html. Extra terminal closing tags in header.html are removed automatically.');
   const html=parts[0]+'\n'+window.RUNO_INSIGHTS_ARTICLE+'\n'+parts[1];
   const doc=new DOMParser().parseFromString(html,'text/html');
   if(!doc.querySelector('body > header')||doc.querySelectorAll('main.blog-page-wrap').length!==1||!doc.querySelector('body > footer')||doc.querySelectorAll('.blog-content').length!==1)throw new Error('Template must have one article, a website header and a footer. Check the two template files.');
