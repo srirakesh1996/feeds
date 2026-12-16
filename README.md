@@ -58,3 +58,7 @@ All exports generate exactly one title, meta description, OG title/description, 
 
 ### Update verification
 JavaScript syntax, CTA injection/escaping, legacy field defaults, card formatting/link paths, optional images, Feed modal trigger and de-duplication using simulated events, and ZIP integrity passed local checks. A full browser smoke test was unavailable in the build environment (Chromium executable unavailable); verify live preview, storage, downloads and the deployed Bootstrap modal on your normal publisher URL.
+
+## Google Docs callout conversion
+
+Text-only or text-containing single-cell body tables (one row, one TD, no nested table, header, footer, caption or merged cells) are treated as callout boxes rather than data tables. The publisher generates `<div class="summary-highlight"><p>...</p></div>` and preserves bold labels, paragraphs, lists, links and any embedded images. Bold Google Docs spans inside callouts are converted to semantic `strong` elements. Regular multi-cell tables, header tables, nested tables and image-only single-cell tables remain tables. This applies to pasted content, document imports, saved articles loaded again, preview and ZIP generation for both Blog and Feed. The editor and generated article use the existing summary-highlight class with scoped callout styling; the normal quick summary remains unchanged.
