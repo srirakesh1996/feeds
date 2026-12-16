@@ -194,29 +194,50 @@ function setPageMetadata(doc,{title,desc,keys,canonical,robots,socialImage}){
 }
 
 async function manifest(canonical,{editor,localImages,featuredFile,featuredError}=liveContext()){if(featuredError)throw new Error('Featured image failed conversion. Re-upload or clear it before preview.');const files=[],map=new Map(),used=new Set();let featuredName='';if(featuredFile){if(!await verifyAvif(featuredFile))throw new Error('Featured image is not valid AVIF.');featuredName=canonicalFeaturedName(canonical);used.add(featuredName.toLowerCase());files.push({name:featuredName,file:featuredFile});}let i=0;for(const img of editor.querySelectorAll('img')){const src=img.getAttribute('src')||'',f=localImages.get(src);i++;if(!f||!await verifyAvif(f))throw new Error('Content image '+i+' is missing or not AVIF. Replace or remove it in the image list.');if(map.has(src))continue;let n=i+'.avif';while(used.has(n.toLowerCase()))n='content-'+n;used.add(n.toLowerCase());map.set(src,n);files.push({name:n,file:f});}return {files,map,featuredName};}
-// A header copied from a standalone HTML file may still have closing document tags.
- // Remove only terminal closes (and keep any trailing HTML comments), so the article and footer can be inserted.
-function normalizeHeaderTemplate(source){
- return source.replace(/(?:<\/body\s*>\s*)?<\/html\s*>(?=\s*(?:<!--[\s\S]*?-->\s*)*$)/i,'')
-  .replace(/<\/body\s*>(?=\s*(?:<!--[\s\S]*?-->\s*)*$)/i,'');
+// Build one document from the independently editable website templates.
+const PUBLISHER_BUILD='2026-12-16-r3';
+function assembleWebsiteTemplate(headerHtml,footerHtml,articleHtml){
+ const parser=new DOMParser();
+ const headerDoc=parser.parseFromString(headerHtml,'text/html');
+ const footerDoc=parser.parseFromString(footerHtml,'text/html');
+ const articleDoc=parser.parseFromString(articleHtml,'text/html');
+ const websiteHeader=headerDoc.querySelectorAll('body > header');
+ const websiteFooter=footerDoc.querySelectorAll('body > footer');
+ const article=articleDoc.querySelectorAll('body > main.blog-page-wrap');
+ if(websiteHeader.length!==1)throw new Error('header.html must contain exactly one top-level website <header>. Check that the uploaded file is the website header, not the publisher index.html.');
+ if(!headerDoc.head.querySelector('title,meta,link,style,script'))throw new Error('header.html is missing the website head (metadata/CSS/scripts). Use your website header template, which includes the document head.');
+ if(headerDoc.querySelector('footer,main.blog-page-wrap,.blog-content'))throw new Error('header.html includes an article or footer. Keep only the document head and shared website header.');
+ if(websiteFooter.length!==1)throw new Error('footer.html must contain exactly one top-level website <footer>. Check that the correct footer file was uploaded.');
+ if(footerDoc.querySelector('header,main.blog-page-wrap,.blog-content'))throw new Error('footer.html includes a website header or article. Keep only the footer and its scripts.');
+ if(article.length!==1||article[0].querySelectorAll('.blog-content').length!==1)throw new Error('The publisher index.html article template is incomplete. Upload the index.html from this release.');
+ // The HTML parser closes fragments automatically; no string-level body/html closure checks are needed.
+ // Append each fragment to the header document's own body rather than concatenating closing tags.
+ for(const node of Array.from(articleDoc.body.childNodes))headerDoc.body.appendChild(headerDoc.importNode(node,true));
+ // A standalone footer may have resource scripts/styles in its head; preserve them with the footer.
+ for(const node of Array.from(footerDoc.head.children))if(node.matches('script,style,link[rel="stylesheet"]'))headerDoc.head.appendChild(headerDoc.importNode(node,true));
+ for(const node of Array.from(footerDoc.body.childNodes))headerDoc.body.appendChild(headerDoc.importNode(node,true));
+ if(headerDoc.querySelectorAll('body > header').length!==1||headerDoc.querySelectorAll('body > main.blog-page-wrap').length!==1||headerDoc.querySelectorAll('body > footer').length!==1)throw new Error('Website templates could not be assembled into one header, article and footer.');
+ return '<!doctype html>\n'+headerDoc.documentElement.outerHTML;
 }
 async function loadWebsiteTemplate(){
- if(location.protocol==='file:')throw new Error('Serve the publisher through localhost or HTTPS so header.html and footer.html can be loaded.');
- $('templateState').textContent='Loading website templates…';
+ if(location.protocol==='file:')throw new Error('Open the publisher through localhost or HTTPS, not by double-clicking index.html.');
+ $('templateState').textContent='Build '+PUBLISHER_BUILD+' · Loading website templates…';
  try {
+  const stamp=Date.now().toString();
   const parts=await Promise.all(['header.html','footer.html'].map(async name=>{
-   const response=await fetch(new URL(name,location.href),{cache:'no-store',...(typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function'?{signal:AbortSignal.timeout(15000)}:{})});
-   if(!response.ok)throw new Error(name+' returned HTTP '+response.status);
-   return response.text();
+   const url=new URL(name,location.href);
+   url.searchParams.set('publisher-build',PUBLISHER_BUILD);
+   url.searchParams.set('t',stamp);
+   const response=await fetch(url,{cache:'no-store',...(typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function'?{signal:AbortSignal.timeout(15000)}:{})});
+   if(!response.ok)throw new Error(name+' returned HTTP '+response.status+' at '+url.pathname+'. Upload both template files beside the publisher index.html.');
+   const content=await response.text();
+   if(!content.trim())throw new Error(name+' is empty.');
+   return content;
   }));
-  parts[0]=normalizeHeaderTemplate(parts[0]);
-  if(!/<head(?:\s|>)/i.test(parts[0])||!/<body(?:\s|>)/i.test(parts[0])||!/<\/head\s*>/i.test(parts[0])||/<\/body\s*>/i.test(parts[0])||/<\/html\s*>/i.test(parts[0])||!/<footer(?:\s|>)/i.test(parts[1])||!/<\/body\s*>/i.test(parts[1])||!/<\/html\s*>/i.test(parts[1]))throw new Error('Invalid template structure. header.html must contain the opening html, head, and body and end after the website header; footer.html must contain the footer and close body and html. Extra terminal closing tags in header.html are removed automatically.');
-  const html=parts[0]+'\n'+window.RUNO_INSIGHTS_ARTICLE+'\n'+parts[1];
-  const doc=new DOMParser().parseFromString(html,'text/html');
-  if(!doc.querySelector('body > header')||doc.querySelectorAll('main.blog-page-wrap').length!==1||!doc.querySelector('body > footer')||doc.querySelectorAll('.blog-content').length!==1)throw new Error('Template must have one article, a website header and a footer. Check the two template files.');
-  $('templateState').textContent='Website templates loaded · '+new Date().toLocaleTimeString();
+  const html=assembleWebsiteTemplate(parts[0],parts[1],window.RUNO_INSIGHTS_ARTICLE);
+  $('templateState').textContent='Build '+PUBLISHER_BUILD+' · Website templates loaded · '+new Date().toLocaleTimeString();
   return html;
- }catch(e){$('templateState').textContent='Template loading failed — '+e.message;throw new Error('Cannot load website templates: '+e.message);}
+ }catch(e){$('templateState').textContent='Build '+PUBLISHER_BUILD+' · Template loading failed — '+e.message;throw new Error('Cannot load website templates ['+PUBLISHER_BUILD+']: '+e.message);}
 }
 const FEED_MODAL_SCRIPT = "\n         document.addEventListener('DOMContentLoaded', function () {\n            'use strict';\n\n            let modalTriggered = false;\n            const scrollThreshold = 30;\n\n            function checkScroll() {\n               if (modalTriggered) return;\n\n               const scrollTop = window.scrollY;\n               const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;\n\n               if (scrollHeight <= 0) return;\n\n               const scrollPercentage = (scrollTop / scrollHeight) * 100;\n\n               if (scrollPercentage >= scrollThreshold) {\n                  const modalElement = document.getElementById('requestDemoModal');\n\n                  if (!modalElement || typeof bootstrap === 'undefined') return;\n\n                  // Avoid opening when another modal is already visible.\n                  if (document.querySelector('.modal.show')) return;\n\n                  modalTriggered = true;\n\n                  const demoModal = bootstrap.Modal.getOrCreateInstance(modalElement);\n                  demoModal.show();\n\n                  window.removeEventListener('scroll', checkScroll);\n               }\n            }\n\n            // Prevent automatic reopening if the visitor opens the form manually.\n            const modalElement = document.getElementById('requestDemoModal');\n\n            if (modalElement) {\n               modalElement.addEventListener('show.bs.modal', function () {\n                  modalTriggered = true;\n                  window.removeEventListener('scroll', checkScroll);\n               });\n            }\n\n            window.addEventListener('scroll', checkScroll, {passive: true});\n         });\n      ";
 function applyArticleType(doc,type){
