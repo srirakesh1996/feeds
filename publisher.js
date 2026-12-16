@@ -196,12 +196,11 @@ async function buildPage(mode,templateHtml,context=liveContext()){const {$,edito
 // index.html is deliberately a fragment for the existing listing page, not a new website layout.
 function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function indexCard(page){
- const e=escapeHtml,canonical=new URL(page.canonical);
- const parent=canonical.pathname.replace(/\/+$/,'').split('/').slice(0,-1).pop();
- // Listing pages one level above an articles directory use articles/; otherwise the listing is beside the articles.
- const prefix=parent?.toLowerCase()==='articles'?'articles/':'';
- const href=e(prefix+encodeURIComponent(page.imageFolder));
- const src=e(prefix+page.imagePath+encodeURIComponent(page.manifest.featuredName));
+ const e=escapeHtml,isBlog=page.articleType==='blog';
+ // Index paths follow the selected publishing type, not the canonical URL directory.
+ const filename=page.filename.replace(/\.html$/i,'');
+ const href=e((isBlog?'':'articles/')+encodeURIComponent(filename));
+ const src=e((isBlog?'blog/':'articles/assets/')+encodeURIComponent(page.imageFolder)+'/'+encodeURIComponent(page.manifest.featuredName));
  const date=page.date?new Date(page.date+'T00:00:00').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}):'';
  const image=page.manifest.featuredName?`
                      <div class="card-head">
@@ -239,7 +238,7 @@ function indexCard(page){
 function buildIndex(pages){
  return pages.map(page=>'<!-- '+(page.articleType==='blog'?'Blog':'Feed article')+' -->\n'+indexCard(page)).join('\n\n')+'\n';
 }
-const INDEX_INSTRUCTIONS='index.html contains listing-card markup only. Copy the applicable cards into your existing Blog or Feed listing grid; do not replace the live listing page. Links use the extensionless canonical slug and images use the exported AVIF path. When the canonical article is in an articles/ directory, the cards use articles/ relative to its parent listing; otherwise they use paths relative to the article directory.\n';
+const INDEX_INSTRUCTIONS='index.html contains listing-card markup only. Copy the applicable cards into your existing Blog or Feed listing grid; do not replace the live listing page. Feed card links use articles/<generated-filename-without-.html> and images use articles/assets/<canonical-folder>/<featured-filename>. Blog card links use <generated-filename-without-.html> and images use blog/<canonical-folder>/<featured-filename>. These are listing-card paths only; article HTML and ZIP image paths remain assets/<canonical-folder>/.\n';
 
 let preparedDownloadUrl='';
 function download(blob,name){
