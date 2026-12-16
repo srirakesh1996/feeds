@@ -26,6 +26,7 @@
 <section class="panel left">
 <div class="library-head"><h2>Insight details</h2><button class="btn primary" id="saveArticle">Save article</button></div><div id="saveState" class="save-state" role="status" aria-live="polite">New article · autosave enabled</div>
 <div class="hint" id="templateState" role="status" style="margin-bottom:12px">Website templates: header.html + footer.html · loaded fresh on preview.</div>
+<div class="field"><label for="articleType">Article type *</label><select id="articleType"><option value="blog">Blog</option><option value="feed" selected>Feed article</option></select><span class="hint">Feed articles automatically open the demo form at 30% scroll. Blog articles use the normal footer.</span></div>
 <div class="grid">
  <div class="field"><label for="title">Insight title (H1) *</label><input id="title" placeholder="Enter the insight H1"></div>
  <div class="field"><label for="filename">Generated HTML filename</label><input id="filename" readonly placeholder="auto-generated-from-h1.html"><span class="hint">Automatically generated from the H1, not the canonical URL.</span></div>
@@ -44,6 +45,9 @@
 <div class="field"><label for="featured">Upload featured image</label><input id="featured" type="file" accept="image/*"><span class="hint">PNG/JPG/WebP/AVIF inputs are converted to AVIF. All images are exported to assets/[canonical-slug]/. The featured image uses the last segment of the canonical URL without .html; content images use numbered AVIF filenames.</span></div>
 <div id="featuredInfo" class="asset-summary" hidden></div><div><button type="button" id="clearFeatured" class="btn" hidden>Remove featured image</button></div><div class="field"><label for="featuredAlt">Featured image alt text</label><input id="featuredAlt" placeholder="Describe the image"></div>
 <div class="field"><label for="summary">Quick summary (optional)</label><textarea id="summary" rows="3" placeholder="Short article summary; leave blank to hide this section"></textarea></div>
+<h3>Sidebar CTA</h3>
+<div class="field"><label for="ctaHeading">CTA heading *</label><input id="ctaHeading" value="Make every call more productive." placeholder="Know what happened on every lead"></div>
+<div class="field"><label for="ctaDescription">CTA description *</label><textarea id="ctaDescription" rows="2" placeholder="Follow a call from dial to outcome to the summary your manager reads">Calling, CRM, and AI in one place to help your team connect, capture, and act.</textarea></div>
 <h3>Insight content</h3>
 <div class="editor-toolbar">
  <button type="button" data-cmd="bold"><b>B</b></button><button type="button" data-cmd="italic"><i>I</i></button><button type="button" data-block="h2">H2</button><button type="button" data-block="p">Paragraph</button><button type="button" data-cmd="insertUnorderedList">Bullets</button><button type="button" data-cmd="insertOrderedList">Numbered</button><button type="button" id="linkBtn">Add link</button><button type="button" id="inlineImageBtn">Upload image</button><button type="button" id="pasteBtn">Paste from clipboard</button><button type="button" id="importDocxBtn">Import DOCX</button><button type="button" id="importWebZipBtn">Import Google Docs ZIP</button><button type="button" id="clearFormat">Clear format</button>
