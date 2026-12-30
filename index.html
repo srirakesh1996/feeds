@@ -1,76 +1,638 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Runo Insights Publisher</title>
-<style>
-:root{--brand:#ff5730;--ink:#151515;--muted:#68707b;--line:#e6e8ec;--bg:#f4f5f7}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,Arial,sans-serif}.top{position:sticky;top:0;z-index:20;background:#111;color:#fff;padding:15px 24px;display:flex;justify-content:space-between;align-items:center;gap:15px}.top strong{font-size:18px}.top small{color:#c9c9c9}.layout{max-width:1600px;margin:20px auto;padding:0 16px;display:grid;grid-template-columns:minmax(480px,1fr) minmax(420px,.95fr);gap:18px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 5px 22px #11100008;min-width:0}.left{min-height:calc(100vh - 100px)}h2{font-size:17px;margin:0 0 14px}h3{font-size:14px;margin:19px 0 10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:11px;min-width:0}label{font-size:12px;font-weight:700}input,textarea,select{width:100%;border:1px solid #dce0e5;border-radius:8px;padding:10px 11px;font:inherit;background:#fff;min-width:0}input:focus,textarea:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 3px #ff57301a}.hint{font-size:11px;color:var(--muted)}.editor-toolbar{display:flex;gap:6px;flex-wrap:wrap;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:#fafafa;padding:8px;position:sticky;top:62px;z-index:5}.editor-toolbar button,.btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 10px;font:inherit;cursor:pointer}.editor-toolbar button:hover,.btn:hover{border-color:var(--brand)}.editor{height:470px;min-height:300px;max-height:62vh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:0 0 10px 10px;padding:16px;line-height:1.7;outline:0;background:white}.editor:focus{border-color:var(--brand)}.editor:empty:before{content:'Write or paste your insight content here…';color:#9aa1aa}.editor img{display:block;max-width:100%;height:auto;margin:16px auto;border-radius:8px}.editor figure{margin:18px auto;text-align:center}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.btn.primary{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:700}.btn.dark{background:#171717;color:white;border-color:#171717}.preview-frame{width:100%;height:calc(100vh - 180px);min-height:650px;border:1px solid var(--line);border-radius:10px;background:#fff}.status{min-height:20px;margin-top:10px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}.status[data-kind=success]{color:#16803c}.status[data-kind=warning],.status[data-kind=error]{color:#b42318}.preview-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.progress{height:5px;background:#eee;border-radius:9px;overflow:hidden;margin-top:8px;display:none}.progress>i{display:block;height:100%;width:0;background:var(--brand);transition:width .15s}.pill{display:inline-block;border-radius:20px;padding:3px 8px;background:#f2f3f5;color:#555;font-size:10px}.modal{display:none;position:fixed;inset:0;z-index:100;background:#0009;padding:20px}.modal.open{display:flex}.modal-box{background:#fff;border-radius:14px;display:flex;flex-direction:column;width:min(1400px,100%);height:100%;margin:auto;padding:12px}.modal-bar{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 10px}.modal iframe{width:100%;height:100%;border:1px solid var(--line);border-radius:8px}.modal-close{border:0;background:#111;color:#fff;padding:8px 13px;border-radius:7px;cursor:pointer}@media(max-width:1050px){.layout{grid-template-columns:1fr}.preview-frame{height:720px}.left{min-height:0}}@media(max-width:620px){.top{padding:12px;align-items:flex-start;flex-direction:column}.layout{padding:0 9px;margin:10px auto}.panel{padding:12px}.grid{grid-template-columns:1fr}.editor{height:420px}.preview-frame{min-height:500px;height:600px}}
+   <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <title>Runo Insights Publisher</title>
+      <style>
+         :root {
+            --brand: #ff5730;
+            --ink: #151515;
+            --muted: #68707b;
+            --line: #e6e8ec;
+            --bg: #f4f5f7;
+         }
+         * {
+            box-sizing: border-box;
+         }
+         body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font:
+               14px/1.5 Inter,
+               Arial,
+               sans-serif;
+         }
+         .top {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: #111;
+            color: #fff;
+            padding: 15px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+         }
+         .top strong {
+            font-size: 18px;
+         }
+         .top small {
+            color: #c9c9c9;
+         }
+         .layout {
+            max-width: 1600px;
+            margin: 20px auto;
+            padding: 0 16px;
+            display: grid;
+            grid-template-columns: minmax(480px, 1fr) minmax(420px, 0.95fr);
+            gap: 18px;
+            align-items: start;
+         }
+         .panel {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            padding: 18px;
+            box-shadow: 0 5px 22px #11100008;
+            min-width: 0;
+         }
+         .left {
+            min-height: calc(100vh - 100px);
+         }
+         h2 {
+            font-size: 17px;
+            margin: 0 0 14px;
+         }
+         h3 {
+            font-size: 14px;
+            margin: 19px 0 10px;
+         }
+         .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 11px;
+         }
+         .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 11px;
+            min-width: 0;
+         }
+         label {
+            font-size: 12px;
+            font-weight: 700;
+         }
+         input,
+         textarea,
+         select {
+            width: 100%;
+            border: 1px solid #dce0e5;
+            border-radius: 8px;
+            padding: 10px 11px;
+            font: inherit;
+            background: #fff;
+            min-width: 0;
+         }
+         input:focus,
+         textarea:focus {
+            outline: 0;
+            border-color: var(--brand);
+            box-shadow: 0 0 0 3px #ff57301a;
+         }
+         .hint {
+            font-size: 11px;
+            color: var(--muted);
+         }
+         .editor-toolbar {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            border: 1px solid var(--line);
+            border-bottom: 0;
+            border-radius: 10px 10px 0 0;
+            background: #fafafa;
+            padding: 8px;
+            position: sticky;
+            top: 62px;
+            z-index: 5;
+         }
+         .editor-toolbar button,
+         .btn {
+            border: 1px solid var(--line);
+            background: #fff;
+            border-radius: 7px;
+            padding: 7px 10px;
+            font: inherit;
+            cursor: pointer;
+         }
+         .editor-toolbar button:hover,
+         .btn:hover {
+            border-color: var(--brand);
+         }
+         .editor {
+            height: 470px;
+            min-height: 300px;
+            max-height: 62vh;
+            overflow: auto;
+            overscroll-behavior: contain;
+            border: 1px solid var(--line);
+            border-radius: 0 0 10px 10px;
+            padding: 16px;
+            line-height: 1.7;
+            outline: 0;
+            background: white;
+         }
+         .editor:focus {
+            border-color: var(--brand);
+         }
+         .editor:empty:before {
+            content: 'Write or paste your insight content here…';
+            color: #9aa1aa;
+         }
+         .editor img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 16px auto;
+            border-radius: 8px;
+         }
+         .editor figure {
+            margin: 18px auto;
+            text-align: center;
+         }
+         .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+         }
+         .btn.primary {
+            background: var(--brand);
+            color: #fff;
+            border-color: var(--brand);
+            font-weight: 700;
+         }
+         .btn.dark {
+            background: #171717;
+            color: white;
+            border-color: #171717;
+         }
+         .preview-frame {
+            width: 100%;
+            height: calc(100vh - 180px);
+            min-height: 650px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #fff;
+         }
+         .status {
+            min-height: 20px;
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--muted);
+            overflow-wrap: anywhere;
+         }
+         .status[data-kind='success'] {
+            color: #16803c;
+         }
+         .status[data-kind='warning'],
+         .status[data-kind='error'] {
+            color: #b42318;
+         }
+         .preview-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+         }
+         .progress {
+            height: 5px;
+            background: #eee;
+            border-radius: 9px;
+            overflow: hidden;
+            margin-top: 8px;
+            display: none;
+         }
+         .progress > i {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: var(--brand);
+            transition: width 0.15s;
+         }
+         .pill {
+            display: inline-block;
+            border-radius: 20px;
+            padding: 3px 8px;
+            background: #f2f3f5;
+            color: #555;
+            font-size: 10px;
+         }
+         .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: #0009;
+            padding: 20px;
+         }
+         .modal.open {
+            display: flex;
+         }
+         .modal-box {
+            background: #fff;
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            width: min(1400px, 100%);
+            height: 100%;
+            margin: auto;
+            padding: 12px;
+         }
+         .modal-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 4px 10px;
+         }
+         .modal iframe {
+            width: 100%;
+            height: 100%;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+         }
+         .modal-close {
+            border: 0;
+            background: #111;
+            color: #fff;
+            padding: 8px 13px;
+            border-radius: 7px;
+            cursor: pointer;
+         }
+         @media (max-width: 1050px) {
+            .layout {
+               grid-template-columns: 1fr;
+            }
+            .preview-frame {
+               height: 720px;
+            }
+            .left {
+               min-height: 0;
+            }
+         }
+         @media (max-width: 620px) {
+            .top {
+               padding: 12px;
+               align-items: flex-start;
+               flex-direction: column;
+            }
+            .layout {
+               padding: 0 9px;
+               margin: 10px auto;
+            }
+            .panel {
+               padding: 12px;
+            }
+            .grid {
+               grid-template-columns: 1fr;
+            }
+            .editor {
+               height: 420px;
+            }
+            .preview-frame {
+               min-height: 500px;
+               height: 600px;
+            }
+         }
 
-.btn:disabled,.editor-toolbar button:disabled{opacity:.45;cursor:not-allowed}.asset-summary{font-size:12px;margin-top:9px;color:var(--muted)}.asset-list{display:grid;gap:7px;margin-top:7px;max-height:310px;overflow:auto}.asset-row{display:flex;align-items:center;gap:9px;border:1px solid var(--line);padding:7px;border-radius:8px}.asset-row img{width:56px;height:44px;object-fit:contain;background:#f4f5f7;border-radius:5px}.asset-row .asset-text{flex:1;min-width:0;overflow-wrap:anywhere;font-size:12px}.asset-row small{display:block;color:var(--muted)}.asset-row .btn{font-size:11px;padding:5px 7px}.asset-row[data-missing=true]{border-color:#f4c4b8;background:#fff7f4}.editor img[data-avif-missing]{min-height:48px;min-width:110px;border:2px dashed #ff5730;background:#fff1ea;color:#b42318}.editor table{border-collapse:collapse;width:100%}.editor td,.editor th{border:1px solid #ddd;padding:7px}.editor[contenteditable=false]{opacity:.82}.asset-summary img{width:92px;max-height:70px;object-fit:contain;vertical-align:middle;margin-right:10px}.preview-head h2{margin-bottom:0}.preview-head{margin-bottom:12px}
+         .btn:disabled,
+         .editor-toolbar button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+         }
+         .asset-summary {
+            font-size: 12px;
+            margin-top: 9px;
+            color: var(--muted);
+         }
+         .asset-list {
+            display: grid;
+            gap: 7px;
+            margin-top: 7px;
+            max-height: 310px;
+            overflow: auto;
+         }
+         .asset-row {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            border: 1px solid var(--line);
+            padding: 7px;
+            border-radius: 8px;
+         }
+         .asset-row img {
+            width: 56px;
+            height: 44px;
+            object-fit: contain;
+            background: #f4f5f7;
+            border-radius: 5px;
+         }
+         .asset-row .asset-text {
+            flex: 1;
+            min-width: 0;
+            overflow-wrap: anywhere;
+            font-size: 12px;
+         }
+         .asset-row small {
+            display: block;
+            color: var(--muted);
+         }
+         .asset-row .btn {
+            font-size: 11px;
+            padding: 5px 7px;
+         }
+         .asset-row[data-missing='true'] {
+            border-color: #f4c4b8;
+            background: #fff7f4;
+         }
+         .editor img[data-avif-missing] {
+            min-height: 48px;
+            min-width: 110px;
+            border: 2px dashed #ff5730;
+            background: #fff1ea;
+            color: #b42318;
+         }
+         .editor table {
+            border-collapse: collapse;
+            width: 100%;
+         }
+         .editor td,
+         .editor th {
+            border: 1px solid #ddd;
+            padding: 7px;
+         }
+         .editor[contenteditable='false'] {
+            opacity: 0.82;
+         }
+         .asset-summary img {
+            width: 92px;
+            max-height: 70px;
+            object-fit: contain;
+            vertical-align: middle;
+            margin-right: 10px;
+         }
+         .preview-head h2 {
+            margin-bottom: 0;
+         }
+         .preview-head {
+            margin-bottom: 12px;
+         }
 
-.editor .summary-highlight{background:#fff6f2;border-left:3px solid #ff5730;border-radius:0 14px 14px 0;padding:18px 22px;margin:16px 0;overflow-wrap:anywhere}.editor .summary-highlight p{margin:0}.editor .summary-highlight p+p{margin-top:12px}
-</style>
-<script type="importmap">{"imports":{"wasm-feature-detect":"./vendor/wasm-feature-detect/dist/esm/index.js"}}</script>
-<link rel="stylesheet" href="./articles.css">
-</head>
-<body>
-<aside id="preparedDownload" class="prepared-download" hidden aria-live="polite"><div><strong>File ready</strong><p>If the download did not start, click the link below.</p><a id="preparedDownloadLink" class="btn primary"></a></div><button type="button" id="dismissDownload" class="btn" aria-label="Close download">Close</button></aside>
-<header class="top"><div><strong>Runo Insights Publisher</strong><br><small>Rich-text editor · Google Docs copy & paste · Chrome or Edge · Build 2026-12-22-r4</small></div><span class="pill">AVIF conversion · HTML + ZIP export</span></header>
-<div style="max-width:1600px;margin:10px auto 0;padding:0 16px"><div style="background:#eef8ff;border:1px solid #c9e4f5;border-radius:10px;padding:10px 13px;font-size:12px;color:#164565"><b>GitHub Pages:</b> Open this publisher using its HTTPS GitHub Pages URL. Copy your Google Docs article and paste it directly into the editor. All accessible article images and the featured image are converted to AVIF before export. Use HTTPS or localhost.</div></div>
-<section class="panel library" aria-labelledby="libraryTitle">
-<div class="library-head"><div><h2 id="libraryTitle">Article library</h2><div class="hint">Saved on this browser only. Back up regularly to protect your articles and images.</div></div><div class="library-actions"><button class="btn primary" id="newArticle">+ New article</button><button class="btn" id="backupArticles">Backup all</button><button class="btn" id="restoreArticles">Restore backup</button><input type="file" id="backupFile" accept=".zip,application/zip" hidden></div></div>
-<div class="library-stats"><div><span>Total articles</span><strong id="totalArticles">0</strong></div><div><span>Drafts</span><strong id="draftArticles">0</strong></div><div><span>Ready to export</span><strong id="readyArticles">0</strong></div></div>
-<div class="library-head library-filter"><input id="articleSearch" type="search" placeholder="Search title or canonical URL" aria-label="Search articles"><select id="articleFilter" aria-label="Filter articles"><option value="all">All statuses</option><option value="draft">Drafts</option><option value="ready">Ready to export</option></select><button class="btn" id="selectReady">Select visible ready</button><button class="btn" id="clearSelection">Clear selection</button><button class="btn primary" id="bulkDownload">Download selected ZIP</button><button class="btn" id="allDownload">Download all ready</button></div>
-<div id="libraryStatus" class="status" role="status" aria-live="polite">Opening article storage…</div><div class="library-table-wrap"><table class="library-table"><thead><tr><th scope="col">Select</th><th scope="col">Article</th><th scope="col">Status</th><th scope="col">Last saved</th><th scope="col">Actions</th></tr></thead><tbody id="articleRows"></tbody></table></div>
-</section>
-<main class="layout">
-<section class="panel left">
-<div class="library-head"><h2>Insight details</h2><button class="btn primary" id="saveArticle">Save article</button></div><div id="saveState" class="save-state" role="status" aria-live="polite">New article · autosave enabled</div>
-<div class="hint" id="templateState" role="status" style="margin-bottom:12px">Build 2026-12-22-r4 · Website templates: header.html + footer.html · loaded fresh on preview.</div>
-<div class="field"><label for="articleType">Article type *</label><select id="articleType"><option value="blog">Blog</option><option value="feed" selected>Feed article</option></select><span class="hint">Feed articles automatically open the demo form at 30% scroll. Blog articles use the normal footer.</span></div>
-<div class="grid">
- <div class="field"><label for="title">Insight title (H1) *</label><input id="title" placeholder="Enter the insight H1"></div>
- <div class="field"><label for="canonical">Canonical URL *</label><input id="canonical" type="url" placeholder="https://runo.ai/insights/your-insight/"></div>
- <div class="field"><label for="filename">HTML filename</label><input id="filename" type="text" placeholder="your-insight.html" autocomplete="off" spellcheck="false"><span class="hint">Auto-generated from the canonical URL. Edit if needed; changing the canonical URL regenerates it.</span></div>
- <div class="field"><label for="date">Published date</label><input id="date" type="date"></div>
- <div class="field"><label for="author">Author</label><input id="author" value="Runo Team"></div>
-</div>
-<h3>SEO metadata</h3>
-<div class="field"><label for="metaTitle">Meta title</label><input id="metaTitle" placeholder="Optional — H1 is used when blank"></div>
-<div class="field"><label for="metaDescription">Meta description</label><textarea id="metaDescription" rows="2" placeholder="Optional — uses quick summary or article text when blank"></textarea></div>
-<div class="grid">
- <div class="field"><label for="keywords">Meta keywords</label><input id="keywords" placeholder="Optional, comma-separated"></div>
- <div class="field"><label for="robots">Robots</label><select id="robots"><option>index, follow</option><option>noindex, follow</option><option>noindex, nofollow</option></select></div>
-</div>
-<h3>Featured image</h3>
-<div class="field"><label for="featured">Upload featured image</label><input id="featured" type="file" accept="image/*"><span class="hint">PNG/JPG/WebP/AVIF inputs are converted to AVIF. All images are exported to assets/[canonical-slug]/. The featured image uses the last segment of the canonical URL without .html; content images use numbered AVIF filenames.</span></div>
-<div id="featuredInfo" class="asset-summary" hidden></div><div><button type="button" id="clearFeatured" class="btn" hidden>Remove featured image</button></div><div class="field"><label for="featuredAlt">Featured image alt text</label><input id="featuredAlt" placeholder="Describe the image"></div>
-<div class="field"><label for="summary">Quick summary (optional)</label><textarea id="summary" rows="3" placeholder="Short article summary; leave blank to hide this section"></textarea></div>
-<h3>Sidebar CTA</h3>
-<div class="field"><label for="ctaHeading">CTA heading *</label><input id="ctaHeading" value="Make every call more productive." placeholder="Know what happened on every lead"></div>
-<div class="field"><label for="ctaDescription">CTA description *</label><textarea id="ctaDescription" rows="2" placeholder="Follow a call from dial to outcome to the summary your manager reads">Calling, CRM, and AI in one place to help your team connect, capture, and act.</textarea></div>
-<h3>Insight content</h3>
-<div class="editor-toolbar">
- <button type="button" data-cmd="bold"><b>B</b></button><button type="button" data-cmd="italic"><i>I</i></button><button type="button" data-block="h2">H2</button><button type="button" data-block="p">Paragraph</button><button type="button" data-cmd="insertUnorderedList">Bullets</button><button type="button" data-cmd="insertOrderedList">Numbered</button><button type="button" id="linkBtn">Add link</button><button type="button" id="inlineImageBtn">Upload image</button><button type="button" id="pasteBtn">Paste from clipboard</button><button type="button" id="importDocxBtn">Import DOCX</button><button type="button" id="importWebZipBtn">Import Google Docs ZIP</button><button type="button" id="clearFormat">Clear format</button>
-</div>
-<div id="editor" class="editor" contenteditable="true" spellcheck="true"></div>
-<input id="inlineImages" type="file" accept="image/*" multiple hidden>
-<input id="webZipFile" type="file" accept=".zip,application/zip" hidden>
-<input id="docxFile" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
-<div class="hint" style="margin-top:7px">Copy from Google Docs and press Ctrl+V (Cmd+V on Mac) here. All content headings are converted to H2; the Insight title above is the only H1. Links, lists, tables and accessible images are retained. Allow clipboard access when prompted. If no images arrive, use Paste from clipboard again or import the original Google Docs download (File → Download → Web Page (.html, zipped)) or DOCX. Missing image slots can be replaced below.</div>
-<div class="asset-summary" id="assetSummary" aria-live="polite">No article images yet.</div><div id="assetList" class="asset-list"></div><input id="replaceImage" type="file" accept="image/*" hidden><div class="progress" id="progress"><i id="progressBar"></i></div>
-<div class="actions"><button class="btn primary" id="previewBtn">Preview insight</button><button class="btn" id="downloadBtn" disabled>Download HTML + images (ZIP)</button><button class="btn dark" id="htmlBtn" disabled>Download HTML only</button></div>
-<div class="status" id="status" role="status">Ready. Paste or write your article, then preview to enable downloads.</div>
-</section>
-<section class="panel">
-<div class="preview-head"><div><h2>Page preview</h2><div class="hint" id="previewState">Preview required before download.</div></div><button class="btn" id="openPreviewBtn">Open large preview</button></div>
-<iframe class="preview-frame" id="preview" sandbox="allow-same-origin" referrerpolicy="no-referrer" title="Runo insight preview"></iframe>
-</section>
-</main>
-<div class="modal" id="previewModal"><div class="modal-box"><div class="modal-bar"><strong>Runo insight preview</strong><button class="modal-close" id="closePreview">Close preview</button></div><iframe id="previewLarge" sandbox="allow-same-origin" referrerpolicy="no-referrer" title="Large Runo insight preview"></iframe></div></div>
-<script src="./vendor/jszip/jszip.min.js"></script>
-<script src="./article-store.js"></script>
-<script>window.RUNO_INSIGHTS_ARTICLE = "<main class=\"blog-page-wrap\">\n         <div class=\"container py-5\">\n            <!-- MOBILE STICKY TOC -->\n            <div class=\"d-lg-none mobile-toc-wrap\">\n               <button type=\"button\" class=\"toc-mobile-btn\" id=\"tocMobileBtn\" aria-expanded=\"false\">\n                  <span>Table of Contents<\/span>\n                  <span class=\"toc-mobile-icon\">▾<\/span>\n               <\/button>\n               <div class=\"toc-mobile-panel\" id=\"tocMobilePanel\">\n                  <nav id=\"tocMobile\" class=\"toc-nav\" aria-label=\"Table of contents mobile\"><\/nav>\n               <\/div>\n            <\/div>\n            <div class=\"row align-items-start\">\n               <!-- MAIN ARTICLE -->\n               <article class=\"col-lg-8 order-2 order-lg-1\">\n                  <div class=\"blog-article-box\">\n                     <header class=\"blog-article-header\">\n                        <h1 class=\"blog-title\" data-insight-title><\/h1>\n                        <div class=\"blog-date\" data-insight-date><\/div>\n                     <\/header>\n                     <figure class=\"blog-hero-wrap\"><img class=\"blog-hero img-fluid\" data-insight-hero alt=\"\"><\/figure>\n                     <div class=\"blog-meta-row\">\n                        <div class=\"blog-author\">\n                           <span class=\"blog-author-avatar\" aria-hidden=\"true\">\n                              <svg viewBox=\"0 0 24 24\" fill=\"none\">\n                                 <circle cx=\"12\" cy=\"8\" r=\"3.25\"><\/circle>\n                                 <path d=\"M5.5 20c.8-3.3 3-5 6.5-5s5.7 1.7 6.5 5\"><\/path>\n                              <\/svg>\n                           <\/span>\n                           <span data-insight-author>Runo Team<\/span>\n                        <\/div>\n                        <div class=\"blog-read-time\" id=\"blogReadTime\" aria-label=\"Estimated reading time\">\n                           <svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\">\n                              <circle cx=\"12\" cy=\"12\" r=\"8.5\"><\/circle>\n                              <path d=\"M12 7.5v5l3.2 2\"><\/path>\n                           <\/svg>\n                           <span>Calculating read time...<\/span>\n                        <\/div>\n                     <\/div>\n                     <div class=\"summary-highlight\">\n                        <div class=\"summary-label\">\n                           <span class=\"summary-icon\" aria-hidden=\"true\">\n                              <svg viewBox=\"0 0 24 24\" fill=\"none\">\n                                 <path d=\"M12 3.5l1.8 5.2L19 10.5l-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8L12 3.5z\"><\/path>\n                              <\/svg>\n                           <\/span>\n                           <span>Quick Summary<\/span>\n                        <\/div>\n                        <p data-insight-summary><\/p>\n                     <\/div>\n                     <div class=\"post-content\">\n                        <div class=\"blog-content\">\n                        <\/div>\n                     <\/div>\n                  <\/div>\n               <\/article>\n               <!-- RIGHT SIDEBAR -->\n               <aside class=\"col-lg-4 order-1 order-lg-2\">\n                  <div class=\"blog-sidebar\">\n                     <div class=\"toc-card simple-toc-card\">\n                        <div class=\"toc-head\">\n                           <div>\n                              <div class=\"toc-title\">Table of Contents<\/div>\n                           <\/div>\n                           <span class=\"toc-count\" id=\"tocCount\">--<\/span>\n                        <\/div>\n                        <nav id=\"tocDesktop\" class=\"toc-nav\" aria-label=\"Table of contents\"><\/nav>\n                     <\/div>\n                     <div class=\"blog-cta-box\">\n                        <h2>Make every call more productive.<\/h2>\n                        <p>Calling, CRM, and AI in one place to help your team connect, capture, and act.<\/p>\n                        <div class=\"d-flex justify-content-center\">\n                           <a href=\"javascript:void(0)\" data-bs-toggle=\"modal\" data-bs-target=\"#requestDemoModal\" class=\"btn-default-dark btn-highlighted track-trail-btn\">\n                              Book a Demo\n                              <span aria-hidden=\"true\">\n                                 <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\">\n                                    <path d=\"M5 19L19 5M8 5h11v11\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n                                 <\/svg>\n                              <\/span>\n                           <\/a>\n                        <\/div>\n                     <\/div>\n                  <\/div>\n               <\/aside>\n            <\/div>\n         <\/div>\n      <\/main>";</script>
-<script src="./publisher-v20261222-r4.js"></script>
-</body></html>
+         .editor .summary-highlight {
+            background: #fff6f2;
+            border-left: 3px solid #ff5730;
+            border-radius: 0 14px 14px 0;
+            padding: 18px 22px;
+            margin: 16px 0;
+            overflow-wrap: anywhere;
+         }
+         .editor .summary-highlight p {
+            margin: 0;
+         }
+         .editor .summary-highlight p + p {
+            margin-top: 12px;
+         }
+      </style>
+      <script type="importmap">
+         {"imports": {"wasm-feature-detect": "./vendor/wasm-feature-detect/dist/esm/index.js"}}
+      </script>
+      <link rel="stylesheet" href="./articles.css" />
+   </head>
+   <body>
+      <aside id="preparedDownload" class="prepared-download" hidden aria-live="polite">
+         <div>
+            <strong>File ready</strong>
+            <p>If the download did not start, click the link below.</p>
+            <a id="preparedDownloadLink" class="btn primary"></a>
+         </div>
+         <button type="button" id="dismissDownload" class="btn" aria-label="Close download">Close</button>
+      </aside>
+      <header class="top">
+         <div>
+            <strong>Runo Insights Publisher</strong>
+            <br />
+            <small>Rich-text editor · Google Docs copy & paste · Chrome or Edge · Build 2026-12-22-r4</small>
+         </div>
+         <span class="pill">AVIF conversion · HTML + ZIP export</span>
+      </header>
+      <div style="max-width: 1600px; margin: 10px auto 0; padding: 0 16px">
+         <div style="background: #eef8ff; border: 1px solid #c9e4f5; border-radius: 10px; padding: 10px 13px; font-size: 12px; color: #164565">
+            <b>GitHub Pages:</b>
+            Open this publisher using its HTTPS GitHub Pages URL. Copy your Google Docs article and paste it directly into the editor. All accessible article images and the featured image are converted to AVIF before export. Use HTTPS or localhost.
+         </div>
+      </div>
+      <section class="panel library" aria-labelledby="libraryTitle">
+         <div class="library-head">
+            <div>
+               <h2 id="libraryTitle">Article library</h2>
+               <div class="hint">Saved on this browser only. Back up regularly to protect your articles and images.</div>
+            </div>
+            <div class="library-actions">
+               <button class="btn primary" id="newArticle">+ New article</button>
+               <button class="btn" id="backupArticles">Backup all</button>
+               <button class="btn" id="restoreArticles">Restore backup</button>
+               <input type="file" id="backupFile" accept=".zip,application/zip" hidden />
+            </div>
+         </div>
+         <div class="library-stats">
+            <div>
+               <span>Total articles</span>
+               <strong id="totalArticles">0</strong>
+            </div>
+            <div>
+               <span>Drafts</span>
+               <strong id="draftArticles">0</strong>
+            </div>
+            <div>
+               <span>Ready to export</span>
+               <strong id="readyArticles">0</strong>
+            </div>
+         </div>
+         <div class="library-head library-filter">
+            <input id="articleSearch" type="search" placeholder="Search title or canonical URL" aria-label="Search articles" />
+            <select id="articleFilter" aria-label="Filter articles">
+               <option value="all">All statuses</option>
+               <option value="draft">Drafts</option>
+               <option value="ready">Ready to export</option>
+            </select>
+            <button class="btn" id="selectReady">Select visible ready</button>
+            <button class="btn" id="clearSelection">Clear selection</button>
+            <button class="btn primary" id="bulkDownload">Download selected ZIP</button>
+            <button class="btn" id="allDownload">Download all ready</button>
+         </div>
+         <div id="libraryStatus" class="status" role="status" aria-live="polite">Opening article storage…</div>
+         <div class="library-table-wrap">
+            <table class="library-table">
+               <thead>
+                  <tr>
+                     <th scope="col">Select</th>
+                     <th scope="col">Article</th>
+                     <th scope="col">Status</th>
+                     <th scope="col">Last saved</th>
+                     <th scope="col">Actions</th>
+                  </tr>
+               </thead>
+               <tbody id="articleRows"></tbody>
+            </table>
+         </div>
+      </section>
+      <main class="layout">
+         <section class="panel left">
+            <div class="library-head">
+               <h2>Insight details</h2>
+               <button class="btn primary" id="saveArticle">Save article</button>
+            </div>
+            <div id="saveState" class="save-state" role="status" aria-live="polite">New article · autosave enabled</div>
+            <div class="hint" id="templateState" role="status" style="margin-bottom: 12px">Build 2026-12-22-r4 · Website templates: header.html + footer.html · loaded fresh on preview.</div>
+            <div class="field">
+               <label for="articleType">Article type *</label>
+               <select id="articleType">
+                  <option value="blog">Blog</option>
+                  <option value="feed" selected>Feed article</option>
+               </select>
+               <span class="hint">Feed articles automatically open the demo form at 30% scroll. Blog articles use the normal footer.</span>
+            </div>
+            <div class="grid">
+               <div class="field">
+                  <label for="title">Insight title (H1) *</label>
+                  <input id="title" placeholder="Enter the insight H1" />
+               </div>
+               <div class="field">
+                  <label for="canonical">Canonical URL *</label>
+                  <input id="canonical" type="url" placeholder="https://runo.ai/insights/your-insight/" />
+               </div>
+               <div class="field">
+                  <label for="filename">HTML filename</label>
+                  <input id="filename" type="text" placeholder="your-insight.html" autocomplete="off" spellcheck="false" />
+                  <span class="hint">Auto-generated from the canonical URL. Edit if needed; changing the canonical URL regenerates it.</span>
+               </div>
+               <div class="field">
+                  <label for="date">Published date</label>
+                  <input id="date" type="date" />
+               </div>
+               <div class="field">
+                  <label for="author">Author</label>
+                  <input id="author" value="Runo Team" />
+               </div>
+            </div>
+            <h3>SEO metadata</h3>
+            <div class="field">
+               <label for="metaTitle">Meta title</label>
+               <input id="metaTitle" placeholder="Optional — H1 is used when blank" />
+            </div>
+            <div class="field">
+               <label for="metaDescription">Meta description</label>
+               <textarea id="metaDescription" rows="2" placeholder="Optional — uses quick summary or article text when blank"></textarea>
+            </div>
+            <div class="grid">
+               <div class="field">
+                  <label for="keywords">Meta keywords</label>
+                  <input id="keywords" placeholder="Optional, comma-separated" />
+               </div>
+               <div class="field">
+                  <label for="robots">Robots</label>
+                  <select id="robots">
+                     <option>index, follow</option>
+                     <option>noindex, follow</option>
+                     <option>noindex, nofollow</option>
+                  </select>
+               </div>
+            </div>
+            <h3>Featured image</h3>
+            <div class="field">
+               <label for="featured">Upload featured image</label>
+               <input id="featured" type="file" accept="image/*" />
+               <span class="hint">PNG/JPG/WebP/AVIF inputs are converted to AVIF. All images are exported to assets/[canonical-slug]/. The featured image uses the last segment of the canonical URL without .html; content images use numbered AVIF filenames.</span>
+            </div>
+            <div id="featuredInfo" class="asset-summary" hidden></div>
+            <div><button type="button" id="clearFeatured" class="btn" hidden>Remove featured image</button></div>
+            <div class="field">
+               <label for="featuredAlt">Featured image alt text</label>
+               <input id="featuredAlt" placeholder="Describe the image" />
+            </div>
+            <div class="field">
+               <label for="summary">Quick summary (optional)</label>
+               <textarea id="summary" rows="3" placeholder="Short article summary; leave blank to hide this section"></textarea>
+            </div>
+            <h3>Sidebar CTA</h3>
+            <div class="field">
+               <label for="ctaHeading">CTA heading *</label>
+               <input id="ctaHeading" value="Make every call more productive." placeholder="Know what happened on every lead" />
+            </div>
+            <div class="field">
+               <label for="ctaDescription">CTA description *</label>
+               <textarea id="ctaDescription" rows="2" placeholder="Follow a call from dial to outcome to the summary your manager reads">Calling, CRM, and AI in one place to help your team connect, capture, and act.</textarea>
+            </div>
+            <h3>Insight content</h3>
+            <div class="editor-toolbar">
+               <button type="button" data-cmd="bold"><b>B</b></button>
+               <button type="button" data-cmd="italic"><i>I</i></button>
+               <button type="button" data-block="h2">H2</button>
+               <button type="button" data-block="p">Paragraph</button>
+               <button type="button" data-cmd="insertUnorderedList">Bullets</button>
+               <button type="button" data-cmd="insertOrderedList">Numbered</button>
+               <button type="button" id="linkBtn">Add link</button>
+               <button type="button" id="inlineImageBtn">Upload image</button>
+               <button type="button" id="pasteBtn">Paste from clipboard</button>
+               <button type="button" id="importDocxBtn">Import DOCX</button>
+               <button type="button" id="importWebZipBtn">Import Google Docs ZIP</button>
+               <button type="button" id="clearFormat">Clear format</button>
+            </div>
+            <div id="editor" class="editor" contenteditable="true" spellcheck="true"></div>
+            <input id="inlineImages" type="file" accept="image/*" multiple hidden />
+            <input id="webZipFile" type="file" accept=".zip,application/zip" hidden />
+            <input id="docxFile" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden />
+            <div class="hint" style="margin-top: 7px">Copy from Google Docs and press Ctrl+V (Cmd+V on Mac) here. All content headings are converted to H2; the Insight title above is the only H1. Links, lists, tables and accessible images are retained. Allow clipboard access when prompted. If no images arrive, use Paste from clipboard again or import the original Google Docs download (File → Download → Web Page (.html, zipped)) or DOCX. Missing image slots can be replaced below.</div>
+            <div class="asset-summary" id="assetSummary" aria-live="polite">No article images yet.</div>
+            <div id="assetList" class="asset-list"></div>
+            <input id="replaceImage" type="file" accept="image/*" hidden />
+            <div class="progress" id="progress"><i id="progressBar"></i></div>
+            <div class="actions">
+               <button class="btn primary" id="previewBtn">Preview insight</button>
+               <button class="btn" id="downloadBtn" disabled>Download HTML + images (ZIP)</button>
+               <button class="btn dark" id="htmlBtn" disabled>Download HTML only</button>
+            </div>
+            <div class="status" id="status" role="status">Ready. Paste or write your article, then preview to enable downloads.</div>
+         </section>
+         <section class="panel">
+            <div class="preview-head">
+               <div>
+                  <h2>Page preview</h2>
+                  <div class="hint" id="previewState">Preview required before download.</div>
+               </div>
+               <button class="btn" id="openPreviewBtn">Open large preview</button>
+            </div>
+            <iframe class="preview-frame" id="preview" sandbox="allow-same-origin" referrerpolicy="no-referrer" title="Runo insight preview"></iframe>
+         </section>
+      </main>
+      <div class="modal" id="previewModal">
+         <div class="modal-box">
+            <div class="modal-bar">
+               <strong>Runo insight preview</strong>
+               <button class="modal-close" id="closePreview">Close preview</button>
+            </div>
+            <iframe id="previewLarge" sandbox="allow-same-origin" referrerpolicy="no-referrer" title="Large Runo insight preview"></iframe>
+         </div>
+      </div>
+      <script src="./vendor/jszip/jszip.min.js"></script>
+      <script src="./article-store.js"></script>
+      <script>
+         window.RUNO_INSIGHTS_ARTICLE = '<main class="blog-page-wrap">\n         <div class="container py-5">\n            <!-- MOBILE STICKY TOC -->\n            <div class="d-lg-none mobile-toc-wrap">\n               <button type="button" class="toc-mobile-btn" id="tocMobileBtn" aria-expanded="false">\n                  <span>Table of Contents<\/span>\n                  <span class="toc-mobile-icon">▾<\/span>\n               <\/button>\n               <div class="toc-mobile-panel" id="tocMobilePanel">\n                  <nav id="tocMobile" class="toc-nav" aria-label="Table of contents mobile"><\/nav>\n               <\/div>\n            <\/div>\n            <div class="row align-items-start">\n               <!-- MAIN ARTICLE -->\n               <article class="col-lg-8 order-2 order-lg-1">\n                  <div class="blog-article-box">\n                     <header class="blog-article-header">\n                        <h1 class="blog-title" data-insight-title><\/h1>\n                        <div class="blog-date" data-insight-date><\/div>\n                     <\/header>\n                     <figure class="blog-hero-wrap"><img class="blog-hero img-fluid" data-insight-hero alt=""><\/figure>\n                     <div class="blog-meta-row">\n                        <div class="blog-author">\n                           <span class="blog-author-avatar" aria-hidden="true">\n                              <svg viewBox="0 0 24 24" fill="none">\n                                 <circle cx="12" cy="8" r="3.25"><\/circle>\n                                 <path d="M5.5 20c.8-3.3 3-5 6.5-5s5.7 1.7 6.5 5"><\/path>\n                              <\/svg>\n                           <\/span>\n                           <span data-insight-author>Runo Team<\/span>\n                        <\/div>\n                        <div class="blog-read-time" id="blogReadTime" aria-label="Estimated reading time">\n                           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">\n                              <circle cx="12" cy="12" r="8.5"><\/circle>\n                              <path d="M12 7.5v5l3.2 2"><\/path>\n                           <\/svg>\n                           <span>Calculating read time...<\/span>\n                        <\/div>\n                     <\/div>\n                     <div class="summary-highlight">\n                        <div class="summary-label">\n                           <span class="summary-icon" aria-hidden="true">\n                              <svg viewBox="0 0 24 24" fill="none">\n                                 <path d="M12 3.5l1.8 5.2L19 10.5l-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8L12 3.5z"><\/path>\n                              <\/svg>\n                           <\/span>\n                           <span>Quick Summary<\/span>\n                        <\/div>\n                        <p data-insight-summary><\/p>\n                     <\/div>\n                     <div class="post-content">\n                        <div class="blog-content">\n                        <\/div>\n                     <\/div>\n                  <\/div>\n               <\/article>\n               <!-- RIGHT SIDEBAR -->\n               <aside class="col-lg-4 order-1 order-lg-2">\n                  <div class="blog-sidebar">\n                     <div class="toc-card simple-toc-card">\n                        <div class="toc-head">\n                           <div>\n                              <div class="toc-title">Table of Contents<\/div>\n                           <\/div>\n                           <span class="toc-count" id="tocCount">--<\/span>\n                        <\/div>\n                        <nav id="tocDesktop" class="toc-nav" aria-label="Table of contents"><\/nav>\n                     <\/div>\n                     <div class="blog-cta-box">\n                        <h2>Make every call more productive.<\/h2>\n                        <p>Calling, CRM, and AI in one place to help your team connect, capture, and act.<\/p>\n                        <div class="d-flex justify-content-center">\n                           <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#requestDemoModal" class="btn-default-dark btn-highlighted track-btn">\n                              Book a Demo\n                              <span aria-hidden="true">\n                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">\n                                    <path d="M5 19L19 5M8 5h11v11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />\n                                 <\/svg>\n                              <\/span>\n                           <\/a>\n                        <\/div>\n                     <\/div>\n                  <\/div>\n               <\/aside>\n            <\/div>\n         <\/div>\n      <\/main>';
+      </script>
+      <script src="./publisher-v20261222-r4.js"></script>
+   </body>
+</html>
